@@ -1,0 +1,361 @@
+/* 기본 설정 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Malgun Gothic', sans-serif;
+    background-color: #f6f1e7;
+    color: #222;
+}
+
+li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: #222;
+}
+
+img {
+    width: 100%;
+    display: block;
+}
+
+#wrap {
+    width: 100%;
+}
+
+/* header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 60px;
+    border-bottom: 1px solid #222;
+}
+
+header h1 {
+    font-size: 24px;
+}
+
+header h1 span {
+    color: #8b1e1e;
+}
+
+nav ul {
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 40px;
+}
+
+nav ul li a {
+    font-weight: bold;
+}
+
+nav ul li a:hover,
+nav ul li a.on {
+    color: #8b1e1e;
+}
+
+/* 메인 비주얼 */
+.main-visual {
+    height: 600px;
+    padding: 150px 60px;
+    background-color: #222;
+    background-image: url(../images/main.jpg);
+    background-size: cover;
+    background-position: center;
+    color: #f6f1e7;
+}
+
+.main-visual .sub-text {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.main-visual h2 {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.main-visual h2 span {
+    color: #d84a3a;
+}
+
+.main-visual .btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 40px;
+    border: 1px solid #f6f1e7;
+    color: #f6f1e7;
+    transition: 0.3s;
+}
+
+.main-visual .btn:hover {
+    background-color: #8b1e1e;
+    border-color: #8b1e1e;
+}
+
+/* 소개 */
+.intro {
+    padding: 100px 20px;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.intro h3 {
+    font-size: 32px;
+    color: #8b1e1e;
+    margin-bottom: 20px;
+}
+
+/* 메뉴 카드 */
+.menu-box {
+    padding: 0 60px 100px;
+}
+
+.menu-box ul {
+    display: flex;
+    justify-content: space-between;
+}
+
+.menu-box ul li {
+    width: 48%;
+    background-color: #fff;
+    transition: 0.3s;
+}
+
+.menu-box ul li:hover {
+    background-color: #222;
+}
+
+.menu-box ul li:hover h4,
+.menu-box ul li:hover p {
+    color: #f6f1e7;
+}
+
+.menu-box h4 {
+    font-size: 28px;
+    padding: 20px 30px 5px;
+}
+
+.menu-box p {
+    padding: 0 30px 30px;
+    color: #666;
+}
+
+/* 서브 페이지 제목 */
+.sub-title {
+    padding: 80px 60px;
+    border-bottom: 1px solid #222;
+}
+
+.sub-title h2 {
+    font-size: 80px;
+    margin-bottom: 10px;
+}
+
+.sub-title p {
+    color: #666;
+}
+
+/* SASHIMI 카드 */
+.fish-box {
+    padding: 80px 60px;
+}
+
+.fish-box ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.fish-box ul li {
+    width: 23%;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    transition: 0.3s;
+}
+
+.fish-box ul li:hover {
+    border-color: #8b1e1e;
+}
+
+.fish-box ul li:hover img {
+    opacity: 0.7;
+}
+
+.fish-box h3 {
+    font-size: 24px;
+    margin: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #222;
+}
+
+.fish-box p {
+    padding: 0 20px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #555;
+}
+
+.fish-box p b {
+    margin-right: 10px;
+    color: #8b1e1e;
+}
+
+/* SEASON */
+.season-menu {
+    display: flex;
+    margin-top: 30px;
+}
+
+.season-menu li {
+    margin-right: 10px;
+}
+
+.season-menu li a {
+    display: block;
+    padding: 10px 30px;
+    border: 1px solid #222;
+    transition: 0.3s;
+}
+
+.season-menu li a:hover {
+    background-color: #222;
+    color: #f6f1e7;
+}
+
+.season-box {
+    display: flex;
+    justify-content: space-between;
+    padding: 80px 60px;
+    border-bottom: 1px solid #ccc;
+}
+
+.season-text {
+    width: 30%;
+}
+
+.season-text h3 {
+    font-size: 60px;
+    color: #8b1e1e;
+    margin-bottom: 15px;
+}
+
+.season-text p {
+    line-height: 1.8;
+    color: #555;
+}
+
+.season-box ul {
+    width: 65%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.season-box ul li {
+    width: 48%;
+}
+
+.season-box ul li img {
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.season-box ul li:hover img {
+    opacity: 0.7;
+}
+
+.season-box h4 {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.season-box ul li p {
+    color: #555;
+}
+
+/* footer */
+footer {
+    padding: 40px;
+    background-color: #222;
+    color: #aaa;
+    text-align: center;
+}
+
+/* 반응형 - 태블릿 */
+@media (max-width: 1024px) {
+    .fish-box ul li {
+        width: 48%;
+    }
+
+    .season-box {
+        flex-direction: column;
+    }
+
+    .season-text,
+    .season-box ul {
+        width: 100%;
+    }
+
+    .season-text {
+        margin-bottom: 30px;
+    }
+}
+
+/* 반응형 - 모바일 */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    nav ul {
+        margin-top: 15px;
+    }
+
+    nav ul li {
+        margin: 0 15px;
+    }
+
+    .main-visual {
+        padding: 100px 20px;
+    }
+
+    .main-visual h2 {
+        font-size: 36px;
+    }
+
+    .menu-box,
+    .fish-box,
+    .sub-title,
+    .season-box {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .menu-box ul,
+    .season-box ul {
+        flex-direction: column;
+    }
+
+    .menu-box ul li,
+    .fish-box ul li,
+    .season-box ul li {
+        width: 100%;
+        margin-bottom: 30px;
+    }
+
+    .sub-title h2 {
+        font-size: 50px;
+    }
+}
