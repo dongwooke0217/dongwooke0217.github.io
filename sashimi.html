@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SASHIMI ARCHIVE - SASHIMI</title>
+    <!-- 글꼴: 제목은 명조(Serif), 본문은 고딕(Sans) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -25,72 +27,24 @@
 
         <!-- main start -->
         <main>
-            <div class="sub-title">
+            <div class="sub-title sub-sashimi">
+                <p class="label"><span>01</span>ARCHIVE</p>
                 <h2>SASHIMI</h2>
-                <p>한 접시 위에 놓인 여덟 가지 회를 소개합니다.</p>
+                <p>횟집 벽에 걸린 메뉴판처럼, 여덟 가지 회를 걸어 두었습니다.<br>궁금한 이름판을 누르면 도감이 열려요.</p>
             </div>
 
-            <!-- 한 접시: 회 카드를 부채꼴로 펼치기 -->
-            <div class="plate-wrap">
-                <p class="plate-label">ONE PLATE</p>
-                <p class="plate-desc">접시 위 회 한 점을 골라 보세요. 마우스를 올리면 앞으로 나오고, 누르면 도감이 열려요.</p>
-                <ul class="plate">
-                    <li>
-                        <a href="#fish-halibut">
-                            <img src="images/halibut.jpg" alt="광어회">
-                            <strong>광어</strong>
-                            <span>담백 · 쫄깃</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#fish-salmon">
-                            <img src="images/salmon.jpg" alt="연어회">
-                            <strong>연어</strong>
-                            <span>고소 · 부드러움</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#fish-tuna">
-                            <img src="images/tuna.jpg" alt="참치회">
-                            <strong>참치</strong>
-                            <span>진한 감칠맛</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#fish-yellowtail">
-                            <img src="images/yellowtail.jpg" alt="방어회">
-                            <strong>방어</strong>
-                            <span>기름지고 진함</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#fish-seabream">
-                            <img src="images/seabream.jpg" alt="참돔회">
-                            <strong>참돔</strong>
-                            <span>은은한 단맛</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#fish-rockfish">
-                            <img src="images/rockfish.jpg" alt="우럭회">
-                            <strong>우럭</strong>
-                            <span>꼬들꼬들</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#fish-seabass">
-                            <img src="images/seabass.jpg" alt="농어회">
-                            <strong>농어</strong>
-                            <span>산뜻 · 아삭</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#fish-mackerel">
-                            <img src="images/mackerel.jpg" alt="고등어회">
-                            <strong>고등어</strong>
-                            <span>진한 고소함</span>
-                        </a>
-                    </li>
+            <!-- 벽 메뉴판 -->
+            <div class="board-wall">
+                <p class="board-label">TODAY'S MENU <span>— 08 KINDS</span></p>
+                <ul class="board-list">
+                    <li><a href="#fish-halibut"><span class="seal"></span><strong>광어</strong><em>흰살 · 겨울</em></a></li>
+                    <li><a href="#fish-salmon"><span class="seal"></span><strong>연어</strong><em>붉은살 · 가을</em></a></li>
+                    <li><a href="#fish-tuna"><span class="seal"></span><strong>참치</strong><em>붉은살 · 사계절</em></a></li>
+                    <li><a href="#fish-yellowtail"><span class="seal"></span><strong>방어</strong><em>등푸른 · 겨울</em></a></li>
+                    <li><a href="#fish-seabream"><span class="seal"></span><strong>참돔</strong><em>흰살 · 봄</em></a></li>
+                    <li><a href="#fish-rockfish"><span class="seal"></span><strong>우럭</strong><em>흰살 · 겨울</em></a></li>
+                    <li><a href="#fish-seabass"><span class="seal"></span><strong>농어</strong><em>흰살 · 여름</em></a></li>
+                    <li><a href="#fish-mackerel"><span class="seal"></span><strong>고등어</strong><em>등푸른 · 가을</em></a></li>
                 </ul>
             </div>
 
@@ -100,7 +54,10 @@
             <div id="fish-halibut" class="modal">
                 <div class="dogam">
                     <a href="#" class="close-btn">&times;</a>
-                    <div class="dogam-img"><img src="images/halibut.jpg" alt="광어회"></div>
+                    <div class="dogam-img panel-halibut">
+                        <span class="panel-name">광어</span>
+                        <span class="panel-en">FLATFISH</span>
+                    </div>
                     <div class="dogam-info">
                         <p class="dogam-no">No.01</p>
                         <h3>광어</h3>
@@ -122,7 +79,10 @@
             <div id="fish-salmon" class="modal">
                 <div class="dogam">
                     <a href="#" class="close-btn">&times;</a>
-                    <div class="dogam-img"><img src="images/salmon.jpg" alt="연어회"></div>
+                    <div class="dogam-img panel-salmon">
+                        <span class="panel-name">연어</span>
+                        <span class="panel-en">SALMON</span>
+                    </div>
                     <div class="dogam-info">
                         <p class="dogam-no">No.02</p>
                         <h3>연어</h3>
@@ -144,7 +104,10 @@
             <div id="fish-tuna" class="modal">
                 <div class="dogam">
                     <a href="#" class="close-btn">&times;</a>
-                    <div class="dogam-img"><img src="images/tuna.jpg" alt="참치회"></div>
+                    <div class="dogam-img panel-tuna">
+                        <span class="panel-name">참치</span>
+                        <span class="panel-en">TUNA</span>
+                    </div>
                     <div class="dogam-info">
                         <p class="dogam-no">No.03</p>
                         <h3>참치</h3>
@@ -182,7 +145,10 @@
             <div id="fish-yellowtail" class="modal">
                 <div class="dogam">
                     <a href="#" class="close-btn">&times;</a>
-                    <div class="dogam-img"><img src="images/yellowtail.jpg" alt="방어회"></div>
+                    <div class="dogam-img panel-yellowtail">
+                        <span class="panel-name">방어</span>
+                        <span class="panel-en">YELLOWTAIL</span>
+                    </div>
                     <div class="dogam-info">
                         <p class="dogam-no">No.04</p>
                         <h3>방어</h3>
@@ -204,7 +170,10 @@
             <div id="fish-seabream" class="modal">
                 <div class="dogam">
                     <a href="#" class="close-btn">&times;</a>
-                    <div class="dogam-img"><img src="images/seabream.jpg" alt="참돔회"></div>
+                    <div class="dogam-img panel-seabream">
+                        <span class="panel-name">참돔</span>
+                        <span class="panel-en">RED SEABREAM</span>
+                    </div>
                     <div class="dogam-info">
                         <p class="dogam-no">No.05</p>
                         <h3>참돔</h3>
@@ -226,7 +195,10 @@
             <div id="fish-rockfish" class="modal">
                 <div class="dogam">
                     <a href="#" class="close-btn">&times;</a>
-                    <div class="dogam-img"><img src="images/rockfish.jpg" alt="우럭회"></div>
+                    <div class="dogam-img panel-rockfish">
+                        <span class="panel-name">우럭</span>
+                        <span class="panel-en">ROCKFISH</span>
+                    </div>
                     <div class="dogam-info">
                         <p class="dogam-no">No.06</p>
                         <h3>우럭</h3>
@@ -248,7 +220,10 @@
             <div id="fish-seabass" class="modal">
                 <div class="dogam">
                     <a href="#" class="close-btn">&times;</a>
-                    <div class="dogam-img"><img src="images/seabass.jpg" alt="농어회"></div>
+                    <div class="dogam-img panel-seabass">
+                        <span class="panel-name">농어</span>
+                        <span class="panel-en">SEA BASS</span>
+                    </div>
                     <div class="dogam-info">
                         <p class="dogam-no">No.07</p>
                         <h3>농어</h3>
@@ -270,7 +245,10 @@
             <div id="fish-mackerel" class="modal">
                 <div class="dogam">
                     <a href="#" class="close-btn">&times;</a>
-                    <div class="dogam-img"><img src="images/mackerel.jpg" alt="고등어회"></div>
+                    <div class="dogam-img panel-mackerel">
+                        <span class="panel-name">고등어</span>
+                        <span class="panel-en">MACKEREL</span>
+                    </div>
                     <div class="dogam-info">
                         <p class="dogam-no">No.08</p>
                         <h3>고등어</h3>
@@ -292,7 +270,15 @@
 
         <!-- footer start -->
         <footer>
-            <p>SASHIMI ARCHIVE 2026</p>
+            <div class="footer-top">
+                <p class="footer-logo">SASHIMI <span>ARCHIVE</span></p>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="sashimi.html">SASHIMI</a></li>
+                    <li><a href="season.html">SEASON</a></li>
+                </ul>
+            </div>
+            <p class="copy">© 2026 SASHIMI ARCHIVE · 영상 출처 Pexels · 웹디자인 과제용 비상업적 페이지</p>
         </footer>
         <!-- footer end -->
     </div>
