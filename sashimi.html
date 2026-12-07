@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SASHIMI ARCHIVE - SASHIMI</title>
+    <!-- 글꼴: 제목은 명조(Serif), 본문은 고딕(Sans) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="wrap">
+        <!-- header start -->
+        <header>
+            <h1><a href="index.html">SASHIMI <span>ARCHIVE</span></a></h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="sashimi.html" class="on">SASHIMI</a></li>
+                    <li><a href="season.html">SEASON</a></li>
+                </ul>
+            </nav>
+        </header>
+        <!-- header end -->
+
+        <!-- main start -->
+        <main>
+            <div class="sub-title sub-sashimi">
+                <p class="label"><span>01</span>ARCHIVE</p>
+                <h2>SASHIMI</h2>
+                <p>횟집 벽에 걸린 메뉴판처럼, 여덟 가지 회를 걸어 두었습니다.<br>궁금한 이름판을 누르면 도감이 열려요.</p>
+            </div>
+
+            <!-- 벽 메뉴판 -->
+            <div class="board-wall">
+                <p class="board-label">TODAY'S MENU <span>— 08 KINDS</span></p>
+                <ul class="board-list">
+                    <li><a href="#fish-halibut"><span class="seal"></span><strong>광어</strong><em>흰살 · 겨울</em></a></li>
+                    <li><a href="#fish-salmon"><span class="seal"></span><strong>연어</strong><em>붉은살 · 가을</em></a></li>
+                    <li><a href="#fish-tuna"><span class="seal"></span><strong>참치</strong><em>붉은살 · 사계절</em></a></li>
+                    <li><a href="#fish-yellowtail"><span class="seal"></span><strong>방어</strong><em>등푸른 · 겨울</em></a></li>
+                    <li><a href="#fish-seabream"><span class="seal"></span><strong>참돔</strong><em>흰살 · 봄</em></a></li>
+                    <li><a href="#fish-rockfish"><span class="seal"></span><strong>우럭</strong><em>흰살 · 겨울</em></a></li>
+                    <li><a href="#fish-seabass"><span class="seal"></span><strong>농어</strong><em>흰살 · 여름</em></a></li>
+                    <li><a href="#fish-mackerel"><span class="seal"></span><strong>고등어</strong><em>등푸른 · 가을</em></a></li>
+                </ul>
+            </div>
+
+            <!-- 도감 모달 (클릭한 생선만 :target으로 보임) -->
+
+            <!-- 01 광어 -->
+            <div id="fish-halibut" class="modal">
+                <div class="dogam">
+                    <a href="#" class="close-btn">&times;</a>
+                    <div class="dogam-img panel-halibut">
+                        <span class="panel-name">광어</span>
+                        <span class="panel-en">FLATFISH</span>
+                    </div>
+                    <div class="dogam-info">
+                        <p class="dogam-no">No.01</p>
+                        <h3>광어</h3>
+                        <p class="dogam-en">FLATFISH · 흰살 생선</p>
+                        <p class="dogam-row"><b>맛</b>담백하고 깔끔함</p>
+                        <p class="dogam-row"><b>식감</b>쫄깃하고 탄력 있음</p>
+                        <p class="dogam-row"><b>제철</b>11월 ~ 2월</p>
+                        <p class="dogam-row"><b>먹는 법</b>간장 + 와사비로 담백하게</p>
+                        <p class="dogam-row"><b>한 줄 팁</b>지느러미 쪽 살은 고소한 별미예요</p>
+                        <div class="taste">
+                            <p>기름짐</p><div class="bar"><span style="width: 25%;"></span></div>
+                            <p>쫄깃함</p><div class="bar"><span style="width: 85%;"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 02 연어 -->
+            <div id="fish-salmon" class="modal">
+                <div class="dogam">
+                    <a href="#" class="close-btn">&times;</a>
+                    <div class="dogam-img panel-salmon">
+                        <span class="panel-name">연어</span>
+                        <span class="panel-en">SALMON</span>
+                    </div>
+                    <div class="dogam-info">
+                        <p class="dogam-no">No.02</p>
+                        <h3>연어</h3>
+                        <p class="dogam-en">SALMON · 붉은살 생선</p>
+                        <p class="dogam-row"><b>맛</b>기름지고 고소함</p>
+                        <p class="dogam-row"><b>식감</b>부드럽게 녹는 느낌</p>
+                        <p class="dogam-row"><b>제철</b>9월 ~ 11월 (양식은 사계절)</p>
+                        <p class="dogam-row"><b>먹는 법</b>양파, 레몬과 함께</p>
+                        <p class="dogam-row"><b>한 줄 팁</b>흰 지방 줄이 선명할수록 신선해요</p>
+                        <div class="taste">
+                            <p>기름짐</p><div class="bar"><span style="width: 85%;"></span></div>
+                            <p>쫄깃함</p><div class="bar"><span style="width: 20%;"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 03 참치 (부위도 포함) -->
+            <div id="fish-tuna" class="modal">
+                <div class="dogam">
+                    <a href="#" class="close-btn">&times;</a>
+                    <div class="dogam-img panel-tuna">
+                        <span class="panel-name">참치</span>
+                        <span class="panel-en">TUNA</span>
+                    </div>
+                    <div class="dogam-info">
+                        <p class="dogam-no">No.03</p>
+                        <h3>참치</h3>
+                        <p class="dogam-en">TUNA · 붉은살 생선</p>
+                        <p class="dogam-row"><b>맛</b>부위마다 다른 진한 감칠맛</p>
+                        <p class="dogam-row"><b>식감</b>살코기는 단단, 뱃살은 부드러움</p>
+                        <p class="dogam-row"><b>제철</b>사계절 (냉동 유통)</p>
+                        <p class="dogam-row"><b>먹는 법</b>간장에 살짝, 김에 싸서</p>
+                        <div class="taste">
+                            <p>기름짐</p><div class="bar"><span style="width: 70%;"></span></div>
+                            <p>쫄깃함</p><div class="bar"><span style="width: 30%;"></span></div>
+                        </div>
+                    </div>
+
+                    <!-- 부위도: 빨간 점에 마우스를 올리면 설명이 나옴 -->
+                    <div class="parts">
+                        <p class="parts-title">부위도 <span>빨간 점에 마우스를 올려 보세요</span></p>
+                        <div class="parts-map">
+                            <img src="images/tuna-parts.png" alt="참치 부위도">
+                            <span class="spot" style="left: 41%; top: 34%;">
+                                <span class="tip"><b>아카미</b>등쪽 살코기. 담백하고 단단해요.</span>
+                            </span>
+                            <span class="spot" style="left: 53%; top: 63%;">
+                                <span class="tip"><b>주도로</b>중간 뱃살. 기름과 살코기의 균형.</span>
+                            </span>
+                            <span class="spot" style="left: 28%; top: 68%;">
+                                <span class="tip"><b>오도로</b>앞쪽 뱃살. 기름져서 입에서 녹아요.</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 04 방어 -->
+            <div id="fish-yellowtail" class="modal">
+                <div class="dogam">
+                    <a href="#" class="close-btn">&times;</a>
+                    <div class="dogam-img panel-yellowtail">
+                        <span class="panel-name">방어</span>
+                        <span class="panel-en">YELLOWTAIL</span>
+                    </div>
+                    <div class="dogam-info">
+                        <p class="dogam-no">No.04</p>
+                        <h3>방어</h3>
+                        <p class="dogam-en">YELLOWTAIL · 등푸른 생선</p>
+                        <p class="dogam-row"><b>맛</b>고소하고 진함</p>
+                        <p class="dogam-row"><b>식감</b>두툼하고 부드러움</p>
+                        <p class="dogam-row"><b>제철</b>12월 ~ 2월</p>
+                        <p class="dogam-row"><b>먹는 법</b>김 + 밥 + 간장에 싸서</p>
+                        <p class="dogam-row"><b>한 줄 팁</b>클수록 맛있어서 '대방어'가 인기예요</p>
+                        <div class="taste">
+                            <p>기름짐</p><div class="bar"><span style="width: 95%;"></span></div>
+                            <p>쫄깃함</p><div class="bar"><span style="width: 40%;"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 05 참돔 -->
+            <div id="fish-seabream" class="modal">
+                <div class="dogam">
+                    <a href="#" class="close-btn">&times;</a>
+                    <div class="dogam-img panel-seabream">
+                        <span class="panel-name">참돔</span>
+                        <span class="panel-en">RED SEABREAM</span>
+                    </div>
+                    <div class="dogam-info">
+                        <p class="dogam-no">No.05</p>
+                        <h3>참돔</h3>
+                        <p class="dogam-en">RED SEABREAM · 흰살 생선</p>
+                        <p class="dogam-row"><b>맛</b>은은한 단맛과 감칠맛</p>
+                        <p class="dogam-row"><b>식감</b>탄력 있고 쫀득함</p>
+                        <p class="dogam-row"><b>제철</b>3월 ~ 5월</p>
+                        <p class="dogam-row"><b>먹는 법</b>소금 + 와사비로 단맛을 살려서</p>
+                        <p class="dogam-row"><b>한 줄 팁</b>껍질을 살짝 익힌 '마스까와'도 별미예요</p>
+                        <div class="taste">
+                            <p>기름짐</p><div class="bar"><span style="width: 45%;"></span></div>
+                            <p>쫄깃함</p><div class="bar"><span style="width: 75%;"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 06 우럭 -->
+            <div id="fish-rockfish" class="modal">
+                <div class="dogam">
+                    <a href="#" class="close-btn">&times;</a>
+                    <div class="dogam-img panel-rockfish">
+                        <span class="panel-name">우럭</span>
+                        <span class="panel-en">ROCKFISH</span>
+                    </div>
+                    <div class="dogam-info">
+                        <p class="dogam-no">No.06</p>
+                        <h3>우럭</h3>
+                        <p class="dogam-en">ROCKFISH · 흰살 생선</p>
+                        <p class="dogam-row"><b>맛</b>담백하면서 고소함</p>
+                        <p class="dogam-row"><b>식감</b>꼬들꼬들하고 단단함</p>
+                        <p class="dogam-row"><b>제철</b>겨울 ~ 봄</p>
+                        <p class="dogam-row"><b>먹는 법</b>초장이나 쌈으로</p>
+                        <p class="dogam-row"><b>한 줄 팁</b>남은 뼈로 끓인 매운탕이 유명해요</p>
+                        <div class="taste">
+                            <p>기름짐</p><div class="bar"><span style="width: 35%;"></span></div>
+                            <p>쫄깃함</p><div class="bar"><span style="width: 90%;"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 07 농어 -->
+            <div id="fish-seabass" class="modal">
+                <div class="dogam">
+                    <a href="#" class="close-btn">&times;</a>
+                    <div class="dogam-img panel-seabass">
+                        <span class="panel-name">농어</span>
+                        <span class="panel-en">SEA BASS</span>
+                    </div>
+                    <div class="dogam-info">
+                        <p class="dogam-no">No.07</p>
+                        <h3>농어</h3>
+                        <p class="dogam-en">SEA BASS · 흰살 생선</p>
+                        <p class="dogam-row"><b>맛</b>깔끔하고 산뜻함</p>
+                        <p class="dogam-row"><b>식감</b>단단하고 아삭함</p>
+                        <p class="dogam-row"><b>제철</b>6월 ~ 8월</p>
+                        <p class="dogam-row"><b>먹는 법</b>간장 + 레몬즙 몇 방울</p>
+                        <p class="dogam-row"><b>한 줄 팁</b>여름에 가장 맛있는 흰살 생선이에요</p>
+                        <div class="taste">
+                            <p>기름짐</p><div class="bar"><span style="width: 35%;"></span></div>
+                            <p>쫄깃함</p><div class="bar"><span style="width: 70%;"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 08 고등어 -->
+            <div id="fish-mackerel" class="modal">
+                <div class="dogam">
+                    <a href="#" class="close-btn">&times;</a>
+                    <div class="dogam-img panel-mackerel">
+                        <span class="panel-name">고등어</span>
+                        <span class="panel-en">MACKEREL</span>
+                    </div>
+                    <div class="dogam-info">
+                        <p class="dogam-no">No.08</p>
+                        <h3>고등어</h3>
+                        <p class="dogam-en">MACKEREL · 등푸른 생선</p>
+                        <p class="dogam-row"><b>맛</b>진하고 풍부한 고소함</p>
+                        <p class="dogam-row"><b>식감</b>부드럽고 촉촉함</p>
+                        <p class="dogam-row"><b>제철</b>10월 ~ 11월</p>
+                        <p class="dogam-row"><b>먹는 법</b>생강, 쪽파와 함께</p>
+                        <p class="dogam-row"><b>한 줄 팁</b>쉽게 상해서 산지(제주 등)에서 주로 먹어요</p>
+                        <div class="taste">
+                            <p>기름짐</p><div class="bar"><span style="width: 85%;"></span></div>
+                            <p>쫄깃함</p><div class="bar"><span style="width: 15%;"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- main end -->
+
+        <!-- footer start -->
+        <footer>
+            <div class="footer-top">
+                <p class="footer-logo">SASHIMI <span>ARCHIVE</span></p>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="sashimi.html">SASHIMI</a></li>
+                    <li><a href="season.html">SEASON</a></li>
+                </ul>
+            </div>
+            <p class="copy">© 2026 SASHIMI ARCHIVE · 영상 출처 Pexels · 웹디자인 과제용 비상업적 페이지</p>
+        </footer>
+        <!-- footer end -->
+    </div>
+</body>
+
+</html>
