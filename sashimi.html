@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회 노선도 - 역 정보</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div id="wrap">
+        <!-- header start -->
+        <header>
+            <h1><a href="index.html"><span class="logo-mark">회</span>회 노선도</a></h1>
+            <!-- 메뉴도 하나의 노선: 지금 페이지 = 현재 역 -->
+            <nav class="nav-line">
+                <span class="nav-track"></span>
+                <ul>
+                    <li><a href="index.html"><i></i>노선도</a></li>
+                    <li><a href="sashimi.html" class="on"><i></i>역 정보</a></li>
+                    <li><a href="season.html"><i></i>운행표</a></li>
+                </ul>
+            </nav>
+        </header>
+        <!-- header end -->
+
+        <!-- main start -->
+        <main>
+            <!-- 페이지 제목 -->
+            <div class="page-title">
+                <p class="hero-sub">STATION INFO</p>
+                <h2>역 정보</h2>
+                <p>여덟 개 역의 맛과 식감, 고르는 법을 노선별로 정리했어요.<br>역 표지판의 ← → 는 먹는 순서예요. 표지판을 누르면 도감이 열려요.</p>
+                <ul class="title-lines">
+                    <li><a href="#line-white" class="tl-white">흰살선 4역 ↓</a></li>
+                    <li><a href="#line-red" class="tl-red">붉은살선 2역 ↓</a></li>
+                    <li><a href="#line-blue" class="tl-blue">등푸른선 2역 ↓</a></li>
+                </ul>
+            </div>
+
+            <!-- 흰살선 -->
+            <div id="line-white" class="line-sec sec-white">
+                <div class="line-head">
+                    <span class="line-badge">흰살선</span>
+                    <p>지방이 적어 담백하고 쫄깃한 생선들. 회가 처음이라면 이 노선의 첫 역, 광어역에서 출발하세요.</p>
+                    <span class="line-count">4개 역</span>
+                </div>
+                <ul class="signs">
+                    <li>
+                        <a href="#fish-halibut" class="sign s-white">
+                            <span class="sign-top"><b>흰-01</b>흰살선</span>
+                            <div class="sign-name">
+                                <span class="sign-prev">← 출발</span>
+                                <strong>광어<em>Flatfish</em></strong>
+                                <span class="sign-next">우럭 →</span>
+                            </div>
+                            <dl>
+                                <dt>맛</dt><dd>담백하고 깔끔함</dd>
+                                <dt>식감</dt><dd>쫄깃 · 탄력</dd>
+                                <dt>고르는 법</dt><dd>살이 투명하고 탄력 있는 것</dd>
+                            </dl>
+                            <span class="sign-go">도감 열기 →</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#fish-rockfish" class="sign s-white">
+                            <span class="sign-top"><b>흰-02</b>흰살선</span>
+                            <div class="sign-name">
+                                <span class="sign-prev">← 광어</span>
+                                <strong>우럭<em>Rockfish</em></strong>
+                                <span class="sign-next">참돔 →</span>
+                            </div>
+                            <dl>
+                                <dt>맛</dt><dd>담백하면서 고소함</dd>
+                                <dt>식감</dt><dd>꼬들꼬들 · 단단</dd>
+                                <dt>고르는 법</dt><dd>살이 하얗고 물기가 적은 것</dd>
+                            </dl>
+                            <span class="sign-go">도감 열기 →</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#fish-seabream" class="sign s-white">
+                            <span class="sign-top"><b>흰-03</b>흰살선</span>
+                            <div class="sign-name">
+                                <span class="sign-prev">← 우럭</span>
+                                <strong>참돔<em>Red Seabream</em></strong>
+                                <span class="sign-next">농어 →</span>
+                            </div>
+                            <dl>
+                                <dt>맛</dt><dd>은은한 단맛</dd>
+                                <dt>식감</dt><dd>쫀득 · 탄력</dd>
+                                <dt>고르는 법</dt><dd>껍질 붉은색이 선명한 것</dd>
+                            </dl>
+                            <span class="sign-go">도감 열기 →</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#fish-seabass" class="sign s-white">
+                            <span class="sign-top"><b>흰-04</b>흰살선</span>
+                            <div class="sign-name">
+                                <span class="sign-prev">← 참돔</span>
+                                <strong>농어<em>Sea Bass</em></strong>
+                                <span class="sign-next">참치 →</span>
+                            </div>
+                            <dl>
+                                <dt>맛</dt><dd>깔끔하고 산뜻함</dd>
+                                <dt>식감</dt><dd>단단 · 아삭</dd>
+                                <dt>고르는 법</dt><dd>살이 맑고 비린내가 없는 것</dd>
+                            </dl>
+                            <span class="sign-go">도감 열기 →</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 붉은살선 -->
+            <div id="line-red" class="line-sec sec-red">
+                <div class="line-head">
+                    <span class="line-badge">붉은살선</span>
+                    <p>먼 바다를 오래 헤엄쳐 근육이 붉은 생선들. 감칠맛이 진하고 부드러워요. 농어역에서 환승.</p>
+                    <span class="line-count">2개 역</span>
+                </div>
+                <ul class="signs">
+                    <li>
+                        <a href="#fish-tuna" class="sign s-red">
+                            <span class="sign-top"><b>붉-05</b>붉은살선</span>
+                            <div class="sign-name">
+                                <span class="sign-prev">← 농어</span>
+                                <strong>참치<em>Tuna</em></strong>
+                                <span class="sign-next">연어 →</span>
+                            </div>
+                            <dl>
+                                <dt>맛</dt><dd>진한 감칠맛</dd>
+                                <dt>식감</dt><dd>부위마다 다름</dd>
+                                <dt>고르는 법</dt><dd>붉은색이 선명하고 갈변 없는 것</dd>
+                            </dl>
+                            <span class="sign-go">도감 열기 →</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#fish-salmon" class="sign s-red">
+                            <span class="sign-top"><b>붉-06</b>붉은살선</span>
+                            <div class="sign-name">
+                                <span class="sign-prev">← 참치</span>
+                                <strong>연어<em>Salmon</em></strong>
+                                <span class="sign-next">고등어 →</span>
+                            </div>
+                            <dl>
+                                <dt>맛</dt><dd>기름지고 고소함</dd>
+                                <dt>식감</dt><dd>부드럽게 녹음</dd>
+                                <dt>고르는 법</dt><dd>흰 지방 줄이 또렷한 것</dd>
+                            </dl>
+                            <span class="sign-go">도감 열기 →</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 등푸른선 -->
+            <div id="line-blue" class="line-sec sec-blue">
+                <div class="line-head">
+                    <span class="line-badge">등푸른선</span>
+                    <p>기름이 가장 많은 생선들. 고소하지만 쉽게 상해서 신선도가 생명이에요. 마지막에 타세요.</p>
+                    <span class="line-count">2개 역</span>
+                </div>
+                <ul class="signs">
+                    <li>
+                        <a href="#fish-mackerel" class="sign s-blue">
+                            <span class="sign-top"><b>푸-07</b>등푸른선</span>
+                            <div class="sign-name">
+                                <span class="sign-prev">← 연어</span>
+                                <strong>고등어<em>Mackerel</em></strong>
+                                <span class="sign-next">방어 →</span>
+                            </div>
+                            <dl>
+                                <dt>맛</dt><dd>진하고 풍부한 고소함</dd>
+                                <dt>식감</dt><dd>부드럽고 촉촉</dd>
+                                <dt>고르는 법</dt><dd>껍질 무늬가 선명한 것</dd>
+                            </dl>
+                            <span class="sign-go">도감 열기 →</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#fish-yellowtail" class="sign s-blue">
+                            <span class="sign-top"><b>푸-08</b>등푸른선</span>
+                            <div class="sign-name">
+                                <span class="sign-prev">← 고등어</span>
+                                <strong>방어<em>Yellowtail</em></strong>
+                                <span class="sign-next">종점 →</span>
+                            </div>
+                            <dl>
+                                <dt>맛</dt><dd>고소하고 진함</dd>
+                                <dt>식감</dt><dd>두툼 · 부드러움</dd>
+                                <dt>고르는 법</dt><dd>가운데 붉은 살이 선홍색인 것</dd>
+                            </dl>
+                            <span class="sign-go">도감 열기 →</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 출구 안내: 양념 고르기 -->
+            <div class="exits">
+                <div class="sec-title">
+                    <h3>출구 안내</h3>
+                    <p>어떤 양념으로 나갈까요? 노선에 맞는 출구로 나가면 회 맛이 살아나요.</p>
+                </div>
+                <ul>
+                    <li><span class="exit-no">1</span><b>간장 + 와사비</b><p>흰살선 승객용. 광어, 참돔처럼 담백한 회의 맛을 그대로 살려요.</p><em>흰살선 방면</em></li>
+                    <li><span class="exit-no">2</span><b>초장</b><p>새콤달콤한 맛이 기름진 회의 느끼함을 잡아 줘요.</p><em>등푸른선 방면</em></li>
+                    <li><span class="exit-no">3</span><b>쌈 (깻잎 · 마늘)</b><p>쫄깃한 우럭, 광어를 쌈에 싸면 식감이 더 살아나요.</p><em>흰살선 방면</em></li>
+                    <li><span class="exit-no">4</span><b>김 + 밥</b><p>방어, 참치처럼 기름진 회는 김에 싸면 고소함만 남아요.</p><em>붉은살선 · 등푸른선 방면</em></li>
+                </ul>
+            </div>
+
+            <!-- 급행 vs 완행: 활어회와 숙성회 -->
+            <div class="express">
+                <div class="sec-title">
+                    <h3>급행일까, 완행일까?</h3>
+                    <p>같은 생선도 언제 써느냐에 따라 맛이 달라요. 활어회와 숙성회의 차이예요.</p>
+                </div>
+                <div class="exp-wrap">
+                    <div class="exp exp-fast">
+                        <span class="exp-tag">급행</span>
+                        <h4>활어회</h4>
+                        <p class="exp-desc">살아 있는 생선을 잡자마자 바로 썬 회. 도착이 빠른 급행열차예요.</p>
+                        <dl>
+                            <dt>식감</dt><dd>쫄깃하고 탱탱함</dd>
+                            <dt>맛</dt><dd>깔끔하고 담백함</dd>
+                            <dt>추천 역</dt><dd>광어 · 우럭</dd>
+                        </dl>
+                    </div>
+                    <span class="exp-vs">VS</span>
+                    <div class="exp exp-slow">
+                        <span class="exp-tag">완행</span>
+                        <h4>숙성회</h4>
+                        <p class="exp-desc">손질한 뒤 몇 시간에서 하루 정도 시간을 두고 써는 회. 천천히 가는 완행열차예요.</p>
+                        <dl>
+                            <dt>식감</dt><dd>부드럽고 촉촉함</dd>
+                            <dt>맛</dt><dd>감칠맛이 진해짐</dd>
+                            <dt>추천 역</dt><dd>참돔 · 방어</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 운임 안내 -->
+            <div class="fares">
+                <div class="sec-title">
+                    <h3>운임 안내</h3>
+                    <p>역마다 운임이 달라요. 실제 가격은 시기와 가게마다 다르니 등급으로만 확인하세요.</p>
+                </div>
+                <ul>
+                    <li class="fare-1">
+                        <p class="fare-grade"><span>₩</span>기본 운임</p>
+                        <p class="fare-fish"><b>광어</b><b>우럭</b></p>
+                        <p class="fare-why">양식이 많아 사계절 내내 부담 없이 탈 수 있어요.</p>
+                    </li>
+                    <li class="fare-2">
+                        <p class="fare-grade"><span>₩₩</span>일반 운임</p>
+                        <p class="fare-fish"><b>참돔</b><b>농어</b><b>연어</b></p>
+                        <p class="fare-why">제철이나 자연산이면 조금 더 올라가요.</p>
+                    </li>
+                    <li class="fare-3">
+                        <p class="fare-grade"><span>₩₩₩</span>할증 운임</p>
+                        <p class="fare-fish"><b>참치 뱃살</b><b>대방어</b><b>고등어</b></p>
+                        <p class="fare-why">귀한 부위이거나, 빨리 상해서 산지가 아니면 구하기 어려워요.</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 역 용어 사전 -->
+            <div class="words">
+                <div class="sec-title">
+                    <h3>역 용어 안내</h3>
+                    <p>횟집에서 자주 듣는 말, 이제 알아듣고 주문하세요.</p>
+                </div>
+                <ul>
+                    <li><b>세꼬시</b><p>뼈째 얇게 썬 회. 오도독 씹히는 맛이 있어요.</p><em>도다리 · 전어</em></li>
+                    <li><b>엔가와</b><p>광어 지느러미 쪽 살. 쫄깃하고 고소한 별미예요.</p><em>광어</em></li>
+                    <li><b>마스까와</b><p>껍질에 뜨거운 물을 부어 살짝 익힌 회. 껍질의 맛까지 즐겨요.</p><em>참돔</em></li>
+                    <li><b>뱃살 (도로)</b><p>참치의 배 부분 살. 기름이 많아 입에서 녹아요.</p><em>참치</em></li>
+                    <li><b>혈합육</b><p>등살과 뱃살 사이의 붉은 살. 색이 선명할수록 신선해요.</p><em>방어 · 참치</em></li>
+                    <li><b>선어회</b><p>숙성회를 부르는 다른 말. 잡은 뒤 시간을 두고 먹는 회예요.</p><em>참돔 · 방어</em></li>
+                </ul>
+            </div>
+
+            <!-- 환승 안내 -->
+            <div class="transfer-guide">
+                <h3>환승 안내</h3>
+                <ul>
+                    <li><b>농어역</b>흰살선 → 붉은살선. 담백한 회를 다 먹었다면 여기서 갈아타요.</li>
+                    <li><b>참치역</b>붉은살선 → 등푸른선. 가장 기름진 회로 넘어가는 마지막 환승역이에요.</li>
+                    <li><b>먹는 순서</b>흰살선 → 붉은살선 → 등푸른선. 담백한 회부터 타야 맛이 섞이지 않아요.</li>
+                </ul>
+            </div>
+
+            <!-- 도감 모달 (클릭한 생선만 :target으로 보임) -->
+
+            <!-- 01 광어 -->
+            <div id="fish-halibut" class="modal">
+                <div class="dogam">
+                    <a href="#" class="close-btn">&times;</a>
+                    <div class="dogam-img p-white">
+                        <span class="panel-name">광어</span>
+                        <span class="panel-en">FLATFISH</span>
+                    </div>
+                    <div class="dogam-info">
+                        <p class="dogam-no">No.01</p>
+                        <h3>광어</h3>
+                        <p class="dogam-en">FLATFISH · 흰살 생선</p>
+                        <p class="dogam-row"><b>맛</b>담백하고 깔끔함</p>
+                        <p class="dogam-row"><b>식감</b>쫄깃하고 탄력 있음</p>
+                        <p class="dogam-row"><b>고르는 법</b>살이 투명하고 눌렀을 때 탄력 있는 것</p>
+                        <p class="dogam-row"><b>먹는 법</b>간장 + 와사비로 담백하게</p>
+                        <p class="dogam-row"><b>한 줄 팁</b>지느러미 쪽 살은 고소한 별미예요</p>
+                        <a href="season.html" class="dogam-season">이 역의 운행 시기 보기 →</a>
+                        <div class="taste">
+                            <p>기름짐</p><div class="bar"><span style="width: 25%;"></span></div>
+                            <p>쫄깃함</p><div class="bar"><span style="width: 85%;"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 02 연어 -->
+            <div id="fish-salmon" class="modal">
+                <div class="dogam">
+                    <a href="#" class="close-btn">&times;</a>
+                    <div class="dogam-img p-red">
+                        <span class="panel-name">연어</span>
+                        <span class="panel-en">SALMON</span>
+                    </div>
+                    <div class="dogam-info">
+                        <p class="dogam-no">No.02</p>
+                        <h3>연어</h3>
+                        <p class="dogam-en">SALMON · 붉은살 생선</p>
+                        <p class="dogam-row"><b>맛</b>기름지고 고소함</p>
+                        <p class="dogam-row"><b>식감</b>부드럽게 녹는 느낌</p>
+                        <p class="dogam-row"><b>고르는 법</b>주황색이 선명하고 흰 지방 줄이 또렷한 것</p>
+                        <p class="dogam-row"><b>먹는 법</b>양파, 레몬과 함께</p>
+                        <p class="dogam-row"><b>한 줄 팁</b>흰 지방 줄이 선명할수록 신선해요</p>
+                        <a href="season.html" class="dogam-season">이 역의 운행 시기 보기 →</a>
+                        <div class="taste">
+                            <p>기름짐</p><div class="bar"><span style="width: 85%;"></span></div>
+                            <p>쫄깃함</p><div class="bar"><span style="width: 20%;"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 03 참치 (부위도 포함) -->
+            <div id="fish-tuna" class="modal">
+                <div class="dogam">
+                    <a href="#" class="close-btn">&times;</a>
+                    <div class="dogam-img p-red">
+                        <span class="panel-name">참치</span>
+                        <span class="panel-en">TUNA</span>
+                    </div>
+                    <div class="dogam-info">
+                        <p class="dogam-no">No.03</p>
+                        <h3>참치</h3>
+                        <p class="dogam-en">TUNA · 붉은살 생선</p>
+                        <p class="dogam-row"><b>맛</b>부위마다 다른 진한 감칠맛</p>
+                        <p class="dogam-row"><b>식감</b>살코기는 단단, 뱃살은 부드러움</p>
+                        <p class="dogam-row"><b>고르는 법</b>붉은색이 선명하고 갈색으로 변하지 않은 것</p>
+                        <p class="dogam-row"><b>먹는 법</b>간장에 살짝, 김에 싸서</p>
+                        <a href="season.html" class="dogam-season">이 역의 운행 시기 보기 →</a>
+                        <div class="taste">
+                            <p>기름짐</p><div class="bar"><span style="width: 70%;"></span></div>
+                            <p>쫄깃함</p><div class="bar"><span style="width: 30%;"></span></div>
+                        </div>
+                    </div>
+
+                    <!-- 부위도: 빨간 점에 마우스를 올리면 설명이 나옴 -->
+                    <div class="parts">
+                        <p class="parts-title">부위도 <span>빨간 점에 마우스를 올려 보세요</span></p>
+                        <div class="parts-map">
+                            <img src="images/tuna-parts.png" alt="참치 부위도">
+                            <span class="spot" style="left: 41%; top: 34%;">
+                                <span class="tip"><b>아카미</b>등쪽 살코기. 담백하고 단단해요.</span>
+                            </span>
+                            <span class="spot" style="left: 53%; top: 63%;">
+                                <span class="tip"><b>주도로</b>중간 뱃살. 기름과 살코기의 균형.</span>
+                            </span>
+                            <span class="spot" style="left: 28%; top: 68%;">
+                                <span class="tip"><b>오도로</b>앞쪽 뱃살. 기름져서 입에서 녹아요.</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 04 방어 -->
+            <div id="fish-yellowtail" class="modal">
+                <div class="dogam">
+                    <a href="#" class="close-btn">&times;</a>
+                    <div class="dogam-img p-blue">
+                        <span class="panel-name">방어</span>
+                        <span class="panel-en">YELLOWTAIL</span>
+                    </div>
+                    <div class="dogam-info">
+                        <p class="dogam-no">No.04</p>
+                        <h3>방어</h3>
+                        <p class="dogam-en">YELLOWTAIL · 등푸른 생선</p>
+                        <p class="dogam-row"><b>맛</b>고소하고 진함</p>
+                        <p class="dogam-row"><b>식감</b>두툼하고 부드러움</p>
+                        <p class="dogam-row"><b>고르는 법</b>가운데 붉은 살(혈합육)이 선홍색인 것</p>
+                        <p class="dogam-row"><b>먹는 법</b>김 + 밥 + 간장에 싸서</p>
+                        <p class="dogam-row"><b>한 줄 팁</b>클수록 맛있어서 '대방어'가 인기예요</p>
+                        <a href="season.html" class="dogam-season">이 역의 운행 시기 보기 →</a>
+                        <div class="taste">
+                            <p>기름짐</p><div class="bar"><span style="width: 95%;"></span></div>
+                            <p>쫄깃함</p><div class="bar"><span style="width: 40%;"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 05 참돔 -->
+            <div id="fish-seabream" class="modal">
+                <div class="dogam">
+                    <a href="#" class="close-btn">&times;</a>
+                    <div class="dogam-img p-white">
+                        <span class="panel-name">참돔</span>
+                        <span class="panel-en">RED SEABREAM</span>
+                    </div>
+                    <div class="dogam-info">
+                        <p class="dogam-no">No.05</p>
+                        <h3>참돔</h3>
+                        <p class="dogam-en">RED SEABREAM · 흰살 생선</p>
+                        <p class="dogam-row"><b>맛</b>은은한 단맛과 감칠맛</p>
+                        <p class="dogam-row"><b>식감</b>탄력 있고 쫀득함</p>
+                        <p class="dogam-row"><b>고르는 법</b>껍질의 붉은색이 선명하고 살이 맑은 것</p>
+                        <p class="dogam-row"><b>먹는 법</b>소금 + 와사비로 단맛을 살려서</p>
+                        <p class="dogam-row"><b>한 줄 팁</b>껍질을 살짝 익힌 '마스까와'도 별미예요</p>
+                        <a href="season.html" class="dogam-season">이 역의 운행 시기 보기 →</a>
+                        <div class="taste">
+                            <p>기름짐</p><div class="bar"><span style="width: 45%;"></span></div>
+                            <p>쫄깃함</p><div class="bar"><span style="width: 75%;"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 06 우럭 -->
+            <div id="fish-rockfish" class="modal">
+                <div class="dogam">
+                    <a href="#" class="close-btn">&times;</a>
+                    <div class="dogam-img p-white">
+                        <span class="panel-name">우럭</span>
+                        <span class="panel-en">ROCKFISH</span>
+                    </div>
+                    <div class="dogam-info">
+                        <p class="dogam-no">No.06</p>
+                        <h3>우럭</h3>
+                        <p class="dogam-en">ROCKFISH · 흰살 생선</p>
+                        <p class="dogam-row"><b>맛</b>담백하면서 고소함</p>
+                        <p class="dogam-row"><b>식감</b>꼬들꼬들하고 단단함</p>
+                        <p class="dogam-row"><b>고르는 법</b>살이 하얗고 단단하며 물기가 적은 것</p>
+                        <p class="dogam-row"><b>먹는 법</b>초장이나 쌈으로</p>
+                        <p class="dogam-row"><b>한 줄 팁</b>남은 뼈로 끓인 매운탕이 유명해요</p>
+                        <a href="season.html" class="dogam-season">이 역의 운행 시기 보기 →</a>
+                        <div class="taste">
+                            <p>기름짐</p><div class="bar"><span style="width: 35%;"></span></div>
+                            <p>쫄깃함</p><div class="bar"><span style="width: 90%;"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 07 농어 -->
+            <div id="fish-seabass" class="modal">
+                <div class="dogam">
+                    <a href="#" class="close-btn">&times;</a>
+                    <div class="dogam-img p-white">
+                        <span class="panel-name">농어</span>
+                        <span class="panel-en">SEA BASS</span>
+                    </div>
+                    <div class="dogam-info">
+                        <p class="dogam-no">No.07</p>
+                        <h3>농어</h3>
+                        <p class="dogam-en">SEA BASS · 흰살 생선</p>
+                        <p class="dogam-row"><b>맛</b>깔끔하고 산뜻함</p>
+                        <p class="dogam-row"><b>식감</b>단단하고 아삭함</p>
+                        <p class="dogam-row"><b>고르는 법</b>살이 맑고 비린내가 나지 않는 것</p>
+                        <p class="dogam-row"><b>먹는 법</b>간장 + 레몬즙 몇 방울</p>
+                        <p class="dogam-row"><b>한 줄 팁</b>여름에 가장 맛있는 흰살 생선이에요</p>
+                        <a href="season.html" class="dogam-season">이 역의 운행 시기 보기 →</a>
+                        <div class="taste">
+                            <p>기름짐</p><div class="bar"><span style="width: 35%;"></span></div>
+                            <p>쫄깃함</p><div class="bar"><span style="width: 70%;"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 08 고등어 -->
+            <div id="fish-mackerel" class="modal">
+                <div class="dogam">
+                    <a href="#" class="close-btn">&times;</a>
+                    <div class="dogam-img p-blue">
+                        <span class="panel-name">고등어</span>
+                        <span class="panel-en">MACKEREL</span>
+                    </div>
+                    <div class="dogam-info">
+                        <p class="dogam-no">No.08</p>
+                        <h3>고등어</h3>
+                        <p class="dogam-en">MACKEREL · 등푸른 생선</p>
+                        <p class="dogam-row"><b>맛</b>진하고 풍부한 고소함</p>
+                        <p class="dogam-row"><b>식감</b>부드럽고 촉촉함</p>
+                        <p class="dogam-row"><b>고르는 법</b>껍질 무늬가 선명하고 살이 단단한 것</p>
+                        <p class="dogam-row"><b>먹는 법</b>생강, 쪽파와 함께</p>
+                        <p class="dogam-row"><b>한 줄 팁</b>쉽게 상해서 산지(제주 등)에서 주로 먹어요</p>
+                        <a href="season.html" class="dogam-season">이 역의 운행 시기 보기 →</a>
+                        <div class="taste">
+                            <p>기름짐</p><div class="bar"><span style="width: 85%;"></span></div>
+                            <p>쫄깃함</p><div class="bar"><span style="width: 15%;"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- main end -->
+
+        <!-- footer start -->
+        <footer>
+            <div class="foot-lines">
+                <span class="l-white">흰살선</span>
+                <span class="l-red">붉은살선</span>
+                <span class="l-blue">등푸른선</span>
+                <span class="l-loop">제철 순환선</span>
+            </div>
+            <div class="end-sign">
+                <p class="end-ko">이 열차의 종착역은 <b>회 노선도</b>입니다.</p>
+                <p class="end-en">This train terminates at Sashimi Line Map.</p>
+            </div>
+           
+        </footer>
+        <!-- footer end -->
+    </div>
+</body>
+
+</html>
