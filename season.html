@@ -6,23 +6,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>회 노선도 - 운행표</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/favicon.png">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
     <div id="wrap">
         <!-- header start -->
+        <!-- 스크롤해도 위에 붙어 있는 헤더 (position: sticky) -->
         <header>
-            <h1><a href="index.html"><span class="logo-mark">회</span>회 노선도</a></h1>
-            <!-- 메뉴도 하나의 노선: 지금 페이지 = 현재 역 -->
-            <nav class="nav-line">
-                <span class="nav-track"></span>
-                <ul>
-                    <li><a href="index.html"><i></i>노선도</a></li>
-                    <li><a href="sashimi.html"><i></i>역 정보</a></li>
-                    <li><a href="season.html" class="on"><i></i>운행표</a></li>
-                </ul>
-            </nav>
+            <div class="header-in">
+                <h1><a href="index.html"><span class="logo-mark">회</span>회 노선도</a></h1>
+                <!-- 좁은 화면 메뉴 버튼: 체크박스 + label (체크되면 메뉴가 열림) -->
+                <input type="checkbox" id="nav-toggle" class="nav-toggle">
+                <label for="nav-toggle" class="hamburger"><span></span><span></span><span></span><em class="blind">메뉴 열기</em></label>
+                <!-- 메뉴도 하나의 노선: 지금 페이지 = 현재 역 -->
+                <nav class="nav-line">
+                    <span class="nav-track"></span>
+                    <ul>
+                        <li><a href="index.html"><i></i>노선도</a></li>
+                        <li><a href="sashimi.html"><i></i>역 정보</a></li>
+                        <li><a href="season.html" class="on"><i></i>운행표</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <!-- 열차 옆면 띠처럼 노선 색을 이어 붙인 줄 -->
+            <div class="line-stripe"><span class="ls-white"></span><span class="ls-red"></span><span class="ls-blue"></span><span class="ls-green"></span></div>
         </header>
         <!-- header end -->
 
@@ -30,10 +39,14 @@
         <main>
             <!-- 페이지 제목 -->
             <div class="page-title">
-                <p class="hero-sub">SEASON TIMETABLE</p>
-                <h2>운행표</h2>
+                <div class="station-sign">
+                    <a href="sashimi.html" class="ss-side">← 역 정보</a>
+                    <h2><span>운행표</span><em>Timetable</em></h2>
+                    <a href="index.html" class="ss-side ss-next">노선도 →</a>
+                </div>
                 <p>생선마다 가장 맛있는 때, 제철이 있어요.<br>일 년을 한 바퀴 도는 제철 순환선과 운행 시간표로 지금 탈 수 있는 회를 확인하세요.</p>
             </div>
+            <div class="platform-edge"><span>안전선 안쪽에서 기다려 주세요</span></div>
 
             <!-- 제철 순환선 -->
             <div class="loop-wrap">
@@ -66,8 +79,8 @@
                     <h3>지금은 <em>12월역</em>,<br>겨울 열차가 운행 중이에요</h3>
                     <p>찬 바다에서 생선들이 겨울을 버티려고 살에 지방을 쌓는 시기예요. 일 년 중 회가 가장 맛있는 구간에 들어섰어요.</p>
                     <ul class="now-trains">
-                        <li><a href="sashimi.html#fish-yellowtail"><span class="tr-blue"></span><b>방어</b>등푸른선 · 12월 – 2월<em>운행 중 →</em></a></li>
-                        <li><a href="sashimi.html#fish-halibut"><span class="tr-white"></span><b>광어</b>흰살선 · 11월 – 2월<em>운행 중 →</em></a></li>
+                        <li><a href="sashimi.html#fish-yellowtail"><span class="tr-blue"></span><b>방어</b>등푸른선 · 12월 ~ 2월<em>운행 중 →</em></a></li>
+                        <li><a href="sashimi.html#fish-halibut"><span class="tr-white"></span><b>광어</b>흰살선 · 11월 ~ 2월<em>운행 중 →</em></a></li>
                     </ul>
                     <p class="loop-help">순환선 안쪽의 이름표는 그 달에 운행하는 회예요.</p>
                 </div>
@@ -78,7 +91,7 @@
                 <!-- 역 전광판 -->
                 <div class="board">
                     <div class="board-top">
-                        <h3>운행 시간표 <span>SEASON TIMETABLE</span></h3>
+                        <h3>운행 시간표</h3>
                         <p class="board-now"><b>현재 12월</b> · 2개 열차 운행 중 · 2개 열차 3월 운행 예정</p>
                     </div>
                     <p class="board-flow"><span class="flow-text">▶ 이번 열차 &nbsp;<b>방어</b>&nbsp; 등푸른선 운행 중 &nbsp;&nbsp;·&nbsp;&nbsp; <b>광어</b>&nbsp; 흰살선 운행 중 &nbsp;&nbsp;·&nbsp;&nbsp; 다음 열차 &nbsp;<b>도다리</b>&nbsp; 3월 운행 예정 &nbsp;&nbsp;·&nbsp;&nbsp; 임시 열차는 정규 노선에 없는 계절 한정 회예요 &nbsp;&nbsp;·&nbsp;&nbsp; 겨울 방어는 11월부터 2월까지가 가장 맛있어요</span></p>
@@ -94,133 +107,184 @@
                     <li class="row-run">
                         <span class="tt-name"><i class="tr-blue"></i>방어</span>
                         <span class="tt-line">푸-08 · 등푸른선</span>
-                        <span class="tt-time">12월 – 2월</span>
+                        <span class="tt-time">12월 ~ 2월</span>
                         <span class="tt-state"><b class="state-run">운행 중</b></span>
                         <span class="tt-note">기름이 꽉 찬 겨울 회. 클수록 맛있어요.</span>
                     </li>
                     <li class="row-run">
                         <span class="tt-name"><i class="tr-white"></i>광어</span>
                         <span class="tt-line">흰-01 · 흰살선</span>
-                        <span class="tt-time">11월 – 2월</span>
+                        <span class="tt-time">11월 ~ 2월</span>
                         <span class="tt-state"><b class="state-run">운행 중</b></span>
                         <span class="tt-note">산란 전이라 살이 두툼하고 쫄깃해요.</span>
                     </li>
                     <li class="row-soon">
                         <span class="tt-name"><i class="tr-white"></i>도다리</span>
                         <span class="tt-line">임시 열차</span>
-                        <span class="tt-time">3월 – 4월</span>
+                        <span class="tt-time">3월 ~ 4월</span>
                         <span class="tt-state"><b class="state-soon">3월 운행</b></span>
                         <span class="tt-note">"봄 도다리". 뼈째 썬 세꼬시로.</span>
                     </li>
                     <li class="row-soon">
                         <span class="tt-name"><i class="tr-white"></i>참돔</span>
                         <span class="tt-line">흰-03 · 흰살선</span>
-                        <span class="tt-time">3월 – 5월</span>
+                        <span class="tt-time">3월 ~ 5월</span>
                         <span class="tt-state"><b class="state-soon">3월 운행</b></span>
                         <span class="tt-note">산란 전 살이 올라 단맛이 좋아요.</span>
                     </li>
                     <li class="row-wait">
                         <span class="tt-name"><i class="tr-white"></i>농어</span>
                         <span class="tt-line">흰-04 · 흰살선</span>
-                        <span class="tt-time">6월 – 8월</span>
+                        <span class="tt-time">6월 ~ 8월</span>
                         <span class="tt-state"><b class="state-wait">6월 운행</b></span>
                         <span class="tt-note">여름에 가장 맛있는 흰살 생선.</span>
                     </li>
                     <li class="row-wait">
                         <span class="tt-name"><i class="tr-white"></i>민어</span>
                         <span class="tt-line">임시 열차</span>
-                        <span class="tt-time">7월 – 8월</span>
+                        <span class="tt-time">7월 ~ 8월</span>
                         <span class="tt-state"><b class="state-wait">7월 운행</b></span>
                         <span class="tt-note">예부터 여름 보양식으로 꼽혀요.</span>
                     </li>
                     <li class="row-end">
                         <span class="tt-name"><i class="tr-blue"></i>전어</span>
                         <span class="tt-line">임시 열차</span>
-                        <span class="tt-time">9월 – 10월</span>
+                        <span class="tt-time">9월 ~ 10월</span>
                         <span class="tt-state"><b class="state-end">운행 종료</b></span>
                         <span class="tt-note">가을에 기름이 올라 고소해져요.</span>
                     </li>
                     <li class="row-end">
                         <span class="tt-name"><i class="tr-blue"></i>고등어</span>
                         <span class="tt-line">푸-07 · 등푸른선</span>
-                        <span class="tt-time">10월 – 11월</span>
+                        <span class="tt-time">10월 ~ 11월</span>
                         <span class="tt-state"><b class="state-end">운행 종료</b></span>
                         <span class="tt-note">겨울을 앞두고 지방이 차올라요.</span>
                     </li>
                 </ul>
             </div>
 
-            <!-- 계절 급행 코스 -->
-            <div class="courses">
-                <div class="sec-title">
-                    <h3>계절 급행 코스</h3>
-                    <p>계절마다 이 순서로 타면 제철 회를 가장 맛있게 즐길 수 있어요.</p>
-                </div>
-                <ul>
-                    <li class="cs-spring"><p class="cs-name">봄 급행</p><p class="cs-route"><b>도다리</b><i>→</i><b>참돔</b></p><p class="cs-note">세꼬시로 시작해 단맛 오른 참돔으로</p><span>3 – 5월 운행</span></li>
-                    <li class="cs-summer"><p class="cs-name">여름 급행</p><p class="cs-route"><b>농어</b><i>→</i><b>민어</b></p><p class="cs-note">산뜻한 농어, 든든한 민어 보양 코스</p><span>6 – 8월 운행</span></li>
-                    <li class="cs-autumn"><p class="cs-name">가을 급행</p><p class="cs-route"><b>전어</b><i>→</i><b>고등어</b></p><p class="cs-note">기름 오르기 시작한 고소한 코스</p><span>9 – 11월 운행</span></li>
-                    <li class="cs-winter cs-now"><p class="cs-name">겨울 급행 <em>운행 중</em></p><p class="cs-route"><b>광어</b><i>→</i><b>방어</b></p><p class="cs-note">쫄깃한 광어부터 기름진 대방어까지</p><span>12 – 2월 운행</span></li>
-                </ul>
-            </div>
-
-            <!-- 산지 노선도 -->
-            <div class="origin">
-                <div class="sec-title">
-                    <h3>산지 노선도</h3>
-                    <p>제철 회는 어디서 출발할까요? 바다를 따라 대표 산지를 이어 봤어요.</p>
-                </div>
-                <div class="origin-wrap">
-                    <div class="origin-map">
-                        <span class="o-sea">서해</span>
-                        <span class="o-sea o-sea2">남해</span>
-                        <span class="o-line o-west"></span>
-                        <span class="o-line o-south"></span>
-                        <span class="o-line o-ferry"></span>
-                        <span class="o-tag o-tag-w">서해선</span>
-                        <span class="o-tag o-tag-s">남해선</span>
-                        <span class="o-tag o-tag-f">제주 뱃길</span>
-                        <a class="o-st o-autumn" style="left: 14%; top: 14%;"><i></i><b>서천</b><span>전어 · 가을</span></a>
-                        <a class="o-st o-summer" style="left: 14%; top: 42%;"><i></i><b>신안</b><span>민어 · 여름</span></a>
-                        <a class="o-st o-low o-left o-winter" style="left: 32%; top: 62%;"><i></i><b>완도</b><span>광어 · 겨울</span></a>
-                        <a class="o-st o-low o-spring" style="left: 60%; top: 62%;"><i></i><b>통영</b><span>도다리 · 봄</span></a>
-                        <a class="o-st o-low o-autumn" style="left: 86%; top: 62%;"><i></i><b>부산</b><span>고등어 · 가을</span></a>
-                        <a class="o-st o-winter" style="left: 32%; top: 90%;"><i></i><b>모슬포</b><span>방어 · 겨울</span></a>
+            <!-- 더 알아보기 탭: 역 정보 페이지와 같은 방식. 기본은 맨 뒤의 계절 급행 코스 -->
+            <div class="info-tabs">
+                <div id="tab-origin" class="tab-panel">
+                <!-- 산지 노선도 -->
+                <div class="origin">
+                    <div class="sec-title">
+                        <h3><i class="sec-dot"></i>산지 노선도</h3>
+                        <p>제철 회는 어디서 출발할까요? 바다를 따라 대표 산지를 이어 봤어요.</p>
                     </div>
-                    <ul class="origin-list">
-                        <li class="o-autumn"><b>서천 홍원항</b><p>가을 전어로 유명한 서해 항구. 고소한 전어가 가을을 알려요.</p></li>
-                        <li class="o-summer"><b>신안</b><p>여름 보양 회, 민어가 많이 잡히는 곳이에요.</p></li>
-                        <li class="o-winter"><b>완도</b><p>광어 양식을 많이 하는 곳. 겨울 광어가 특히 쫄깃해요.</p></li>
-                        <li class="o-spring"><b>통영</b><p>봄이면 도다리, 남해 참돔까지 함께 출발하는 역이에요.</p></li>
-                        <li class="o-autumn"><b>부산</b><p>고등어가 가장 많이 모이는 항구. 싱싱한 고등어회는 산지에서!</p></li>
-                        <li class="o-winter"><b>제주 모슬포</b><p>겨울 대방어의 종착지. 매년 방어 축제가 열려요.</p></li>
+                    <div class="origin-wrap">
+                        <div class="origin-map">
+                            <span class="o-sea">서해</span>
+                            <span class="o-sea o-sea2">남해</span>
+                            <span class="o-line o-west"></span>
+                            <span class="o-line o-south"></span>
+                            <span class="o-line o-ferry"></span>
+                            <span class="o-tag o-tag-w">서해선</span>
+                            <span class="o-tag o-tag-s">남해선</span>
+                            <span class="o-tag o-tag-f">제주 뱃길</span>
+                            <a class="o-st o-autumn" style="left: 14%; top: 22%;"><i></i><b>서천</b><span>전어 · 가을</span></a>
+                            <a class="o-st o-summer" style="left: 14%; top: 42%;"><i></i><b>신안</b><span>민어 · 여름</span></a>
+                            <a class="o-st o-low o-left o-winter" style="left: 32%; top: 62%;"><i></i><b>완도</b><span>광어 · 겨울</span></a>
+                            <a class="o-st o-low o-spring" style="left: 56%; top: 62%;"><i></i><b>통영</b><span>도다리 · 봄</span></a>
+                            <a class="o-st o-low o-end o-autumn" style="left: 88%; top: 62%;"><i></i><b>부산</b><span>고등어 · 가을</span></a>
+                            <a class="o-st o-winter" style="left: 32%; top: 88%;"><i></i><b>모슬포</b><span>방어 · 겨울</span></a>
+                        </div>
+                        <ul class="origin-list">
+                            <li class="o-autumn"><b>서천 홍원항</b><p>가을 전어로 유명한 서해 항구. 고소한 전어가 가을을 알려요.</p></li>
+                            <li class="o-summer"><b>신안</b><p>여름 보양 회, 민어가 많이 잡히는 곳이에요.</p></li>
+                            <li class="o-winter"><b>완도</b><p>광어 양식을 많이 하는 곳. 겨울 광어가 특히 쫄깃해요.</p></li>
+                            <li class="o-spring"><b>통영</b><p>봄이면 도다리, 남해 참돔까지 함께 출발하는 역이에요.</p></li>
+                            <li class="o-autumn"><b>부산</b><p>고등어가 가장 많이 모이는 항구. 싱싱한 고등어회는 산지에서!</p></li>
+                            <li class="o-winter"><b>제주 모슬포</b><p>겨울 대방어의 종착지. 매년 방어 축제가 열려요.</p></li>
+                        </ul>
+                    </div>
+                </div>
+                </div>
+                <div id="tab-lost" class="tab-panel">
+                    <!-- 유실물 센터: 카드에 마우스를 올리면 진짜 정보가 펼쳐짐 -->
+                    <div class="lost">
+                        <div class="sec-title">
+                            <h3><i class="sec-dot"></i>유실물 센터</h3>
+                            <p>노선 곳곳에 떨어져 있던 잘못된 회 상식을 모았어요. 카드에 마우스를 올리면 진짜 정보가 나와요.</p>
+                        </div>
+                        <ul>
+                            <li>
+                                <p class="lf-tag">유실물 No.001</p>
+                                <p class="lf-q">여름엔 회를 먹으면 안 된다?</p>
+                                <p class="lf-a"><b>반은 맞고 반은 틀려요.</b>비브리오패혈균은 바닷물이 18℃를 넘으면 늘어나 8~10월에 환자가 많아요. 그래서 간 질환·당뇨 같은 고위험군은 날것을 피해야 해요. 그 밖에는 5℃ 이하로 보관하고 바로 먹는 게 핵심이에요.</p>
+                                <span class="lf-more">주인 찾기 ↓</span>
+                            </li>
+                            <li>
+                                <p class="lf-tag">유실물 No.002</p>
+                                <p class="lf-q">갓 잡은 활어회가 무조건 더 맛있다?</p>
+                                <p class="lf-a"><b>맛의 방향이 달라요.</b>활어회는 쫄깃한 식감이 장점이고, 숙성회는 시간이 지나며 감칠맛 성분(이노신산)이 늘어나 부드럽고 진해요. 어종과 취향에 따라 골라요.</p>
+                                <span class="lf-more">주인 찾기 ↓</span>
+                            </li>
+                            <li>
+                                <p class="lf-tag">유실물 No.003</p>
+                                <p class="lf-q">냉동 참치는 신선하지 않다?</p>
+                                <p class="lf-a"><b>오히려 신선도를 지키는 방법이에요.</b>참치는 영하 50~60℃의 초저온으로 빠르게 얼려 보관해요. 천천히 얼릴 때보다 세포 손상과 핏물이 적어서 색과 식감이 잘 유지돼요.</p>
+                                <span class="lf-more">주인 찾기 ↓</span>
+                            </li>
+                            <li>
+                                <p class="lf-tag">유실물 No.004</p>
+                                <p class="lf-q">양식 회는 자연산보다 못하다?</p>
+                                <p class="lf-a"><b>양식이 기본인 회도 많아요.</b>시장에 나오는 광어는 대부분 양식이고, 국내 양식 어류의 절반 가까이가 광어예요. 출하 전 안전성 검사를 거치고, 계절에 따른 맛 차이가 적은 편이에요.</p>
+                                <span class="lf-more">주인 찾기 ↓</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="tab-safety" class="tab-panel">
+                <!-- 승객 안전 안내 -->
+                <div class="safety">
+                    <div class="safety-head">
+                        <span class="safety-icon">!</span>
+                        <h3>승객 안전 안내</h3>
+                        <p>회는 날것이라 신선도와 보관이 가장 중요해요.</p>
+                    </div>
+                    <ul>
+                        <li><b>구입 당일 드세요</b>회는 시간이 지날수록 신선도가 떨어져요. 사 온 날 바로 먹는 것이 좋아요.</li>
+                        <li><b>냉장 보관 필수</b>바로 먹지 않을 때는 꼭 냉장고에 넣고, 실온에 오래 두지 마세요.</li>
+                        <li><b>여름철 특히 주의</b>기온이 높은 여름에는 회가 쉽게 상해요. 믿을 수 있는 곳에서 신선한 회를 고르세요.</li>
+                        <li><b>건강 상태 확인</b>간 질환이 있거나 면역력이 약하다면 날생선은 피하는 것이 안전해요.</li>
                     </ul>
                 </div>
-            </div>
-
-            <!-- 이용 안내 -->
-            <div class="guide">
-                <h3>이용 안내</h3>
-                <ul>
-                    <li><b>Q. 왜 제철 회가 더 맛있나요?</b><p>산란 전이나 추운 계절에 생선은 에너지를 저장하려고 살에 지방과 영양을 쌓아요.</p></li>
-                    <li><b>Q. 산란기엔 왜 운행하지 않나요?</b><p>알을 낳는 데 영양을 다 써서 살이 푸석해져요. 그래서 제철은 보통 산란 직전이에요.</p></li>
-                    <li><b>Q. 양식은 언제든 탈 수 있나요?</b><p>양식은 사계절 비슷하게 나와요. 자연산은 계절에 따라 맛 차이가 커요.</p></li>
-                </ul>
-            </div>
-
-            <!-- 승객 안전 안내 -->
-            <div class="safety">
-                <div class="safety-head">
-                    <span class="safety-icon">!</span>
-                    <h3>승객 안전 안내</h3>
-                    <p>회는 날것이라 신선도와 보관이 가장 중요해요.</p>
                 </div>
-                <ul>
-                    <li><b>구입 당일 드세요</b>회는 시간이 지날수록 신선도가 떨어져요. 사 온 날 바로 먹는 것이 좋아요.</li>
-                    <li><b>냉장 보관 필수</b>바로 먹지 않을 때는 꼭 냉장고에 넣고, 실온에 오래 두지 마세요.</li>
-                    <li><b>여름철 특히 주의</b>기온이 높은 여름에는 회가 쉽게 상해요. 믿을 수 있는 곳에서 신선한 회를 고르세요.</li>
-                    <li><b>건강 상태 확인</b>간 질환이 있거나 면역력이 약하다면 날생선은 피하는 것이 안전해요.</li>
+                <div id="tab-courses" class="tab-panel tab-default">
+                <!-- 계절 급행 코스 -->
+                <div class="courses">
+                    <div class="sec-title">
+                        <h3><i class="sec-dot"></i>계절 급행 코스</h3>
+                        <p>계절마다 이 순서로 타면 제철 회를 가장 맛있게 즐길 수 있어요.</p>
+                    </div>
+                    <ul>
+                        <li class="cs-spring"><p class="cs-name">봄 급행</p><p class="cs-route"><b>도다리</b><i>→</i><b>참돔</b></p><p class="cs-note">세꼬시로 시작해 단맛 오른 참돔으로</p><span>3 ~ 5월 운행</span></li>
+                        <li class="cs-summer"><p class="cs-name">여름 급행</p><p class="cs-route"><b>농어</b><i>→</i><b>민어</b></p><p class="cs-note">산뜻한 농어, 든든한 민어 보양 코스</p><span>6 ~ 8월 운행</span></li>
+                        <li class="cs-autumn"><p class="cs-name">가을 급행</p><p class="cs-route"><b>전어</b><i>→</i><b>고등어</b></p><p class="cs-note">기름 오르기 시작한 고소한 코스</p><span>9 ~ 11월 운행</span></li>
+                        <li class="cs-winter cs-now"><p class="cs-name">겨울 급행 <em>운행 중</em></p><p class="cs-route"><b>광어</b><i>→</i><b>방어</b></p><p class="cs-note">쫄깃한 광어부터 기름진 대방어까지</p><span>12 ~ 2월 운행</span></li>
+                    </ul>
+                </div>
+                </div>
+
+                <ul class="tab-nav">
+                    <li><a href="#tab-courses" class="t-courses t-default">계절 급행 코스<em>제철 추천 순서</em></a></li>
+                    <li><a href="#tab-origin" class="t-origin">산지 노선도<em>어디서 오나요</em></a></li>
+                    <li><a href="#tab-lost" class="t-lost">유실물 센터<em>잘못 알려진 상식</em></a></li>
+                    <li><a href="#tab-safety" class="t-safety">안전 안내<em>보관 · 주의</em></a></li>
                 </ul>
+            </div>
+
+            <!-- 다음 역 안내: 열차 옆면처럼 초록 띠 -->
+            <div class="next-stop">
+                <p class="ns-now">이번 역은 <b>운행표</b>입니다.</p>
+                <a class="ns-go" href="index.html">
+                    <span class="ns-label">다음 역</span>
+                    <strong>노선도</strong>
+                    <em>처음 역으로 돌아가 다시 출발하기</em>
+                    <i>→</i>
+                </a>
+                <p class="ns-door"><span>내리실 문은 <b>오른쪽</b>입니다.</span><a href="#wrap">↑ 처음으로</a></p>
             </div>
 
         </main>
@@ -228,17 +292,27 @@
 
         <!-- footer start -->
         <footer>
-            <div class="foot-lines">
-                <span class="l-white">흰살선</span>
-                <span class="l-red">붉은살선</span>
-                <span class="l-blue">등푸른선</span>
-                <span class="l-loop">제철 순환선</span>
+            <div class="foot-in">
+                <div class="foot-brand">
+                    <p class="foot-logo"><span class="logo-mark">회</span>회 노선도</p>
+                    <p class="end-ko">이 열차의 종착역은 <b>회 노선도</b>입니다.</p>
+                        </div>
+                <ul class="foot-map">
+                    <li class="fm-white">
+                        <a href="index.html"><b>노선도</b></a>
+                        <p>탑승 체험 · 승차권 발매기</p>
+                    </li>
+                    <li class="fm-red">
+                        <a href="sashimi.html"><b>역 정보</b></a>
+                        <p>역 표지판 · 출구 · 신선도 점검 · 용어</p>
+                    </li>
+                    <li class="fm-blue">
+                        <a href="season.html"><b>운행표</b></a>
+                        <p>제철 순환선 · 시간표 · 산지 · 유실물</p>
+                    </li>
+                </ul>
             </div>
-            <div class="end-sign">
-                <p class="end-ko">이 열차의 종착역은 <b>회 노선도</b>입니다.</p>
-                <p class="end-en">This train terminates at Sashimi Line Map.</p>
-            </div>
-           
+        </footer>
         <!-- footer end -->
     </div>
 </body>

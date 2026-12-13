@@ -5,25 +5,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>회 노선도</title>
-    <meta name="claude:search" content="회(사시미) 여덟 가지를 지하철 노선도처럼 정리한 웹디자인 과제 사이트. 흰살선, 붉은살선, 등푸른선 위에 생선 역을 놓고, 출발역을 고르면 승차권 모양 추천이 나온다. 역 정보와 제철 운행표 페이지가 있다.">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/favicon.png">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
     <div id="wrap">
         <!-- header start -->
+        <!-- 스크롤해도 위에 붙어 있는 헤더 (position: sticky) -->
         <header>
-            <h1><a href="index.html"><span class="logo-mark">회</span>회 노선도</a></h1>
-            <!-- 메뉴도 하나의 노선: 지금 페이지 = 현재 역 -->
-            <nav class="nav-line">
-                <span class="nav-track"></span>
-                <ul>
-                    <li><a href="index.html" class="on"><i></i>노선도</a></li>
-                    <li><a href="sashimi.html"><i></i>역 정보</a></li>
-                    <li><a href="season.html"><i></i>운행표</a></li>
-                </ul>
-            </nav>
+            <div class="header-in">
+                <h1><a href="index.html"><span class="logo-mark">회</span>회 노선도</a></h1>
+                <!-- 좁은 화면 메뉴 버튼: 체크박스 + label (체크되면 메뉴가 열림) -->
+                <input type="checkbox" id="nav-toggle" class="nav-toggle">
+                <label for="nav-toggle" class="hamburger"><span></span><span></span><span></span><em class="blind">메뉴 열기</em></label>
+                <!-- 메뉴도 하나의 노선: 지금 페이지 = 현재 역 -->
+                <nav class="nav-line">
+                    <span class="nav-track"></span>
+                    <ul>
+                        <li><a href="index.html" class="on"><i></i>노선도</a></li>
+                        <li><a href="sashimi.html"><i></i>역 정보</a></li>
+                        <li><a href="season.html"><i></i>운행표</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <!-- 열차 옆면 띠처럼 노선 색을 이어 붙인 줄 -->
+            <div class="line-stripe"><span class="ls-white"></span><span class="ls-red"></span><span class="ls-blue"></span><span class="ls-green"></span></div>
         </header>
         <!-- header end -->
 
@@ -42,62 +50,194 @@
 
             <!-- 큰 제목 -->
             <div class="hero">
-                <p class="hero-sub">SASHIMI LINE MAP · 2026</p>
-                <h2>담백역에서 출발해<br><span class="pill">고소역</span>까지</h2>
-                <p class="hero-desc">회는 담백한 것부터 기름진 것 순서로 먹어야 맛이 섞이지 않아요.<br>여덟 가지 회를 세 개의 노선 위에 놓았습니다. 역을 누르면 역 정보가 열려요.</p>
+                <div class="hero-text">
+                    <h2>담백역에서 출발해<br><span class="pill">고소역</span>까지</h2>
+                    <p class="hero-desc">회는 담백한 것부터 기름진 것 순서로 먹어야 맛이 섞이지 않아요.<br>여덟 가지 회를 세 개의 노선 위에 놓았습니다. 역을 누르면 역 정보가 열려요.</p>
+                </div>
+
+                <!-- 열차 도착 안내 전광판 -->
+                <a href="season.html" class="hero-board">
+                    <p class="hb-title">열차 도착 안내 <span>12월 기준</span></p>
+                    <ul>
+                        <li><i class="hb-blue"></i><b>방어</b><em>등푸른선</em><span class="hb-now">운행 중</span></li>
+                        <li><i class="hb-white"></i><b>광어</b><em>흰살선</em><span class="hb-now">운행 중</span></li>
+                        <li><i class="hb-white"></i><b>도다리</b><em>임시 열차</em><span>3월 도착</span></li>
+                        <li><i class="hb-white"></i><b>참돔</b><em>흰살선</em><span>3월 도착</span></li>
+                    </ul>
+                    <p class="hb-go">전체 운행표 보기 →</p>
+                </a>
+            </div>
+            <!-- 첫 화면 아래 승강장 안전선 -->
+            <div class="platform-edge"><span>안전선 안쪽에서 기다려 주세요</span></div>
+
+            <!-- 한 접시 위의 노선: 먹는 순서대로 놓인 회 사진 -->
+            <div class="photo-band">
+                <img src="images/main-route.jpg" alt="긴 접시 위에 광어, 참돔, 참치, 연어, 고등어, 방어 회가 왼쪽부터 순서대로 놓인 모습">
+                <p class="pb-cap"><b>접시 위의 노선</b>흰살에서 붉은살, 등푸른 생선까지. 접시 위에서도 먹는 순서는 같아요.</p>
             </div>
 
             <!-- 노선도 -->
-            <div class="map-wrap">
+            <div class="map-wrap" id="home-map">
+                <!-- 탑승 체험: 역을 고르면 그 역(#ride-역이름)이 :target이 되어 열차가 그 역까지 달림 -->
+                <div id="ride-yellowtail">
+                <div id="ride-mackerel">
+                <div id="ride-salmon">
+                <div id="ride-tuna">
+                <div id="ride-seabass">
+                <div id="ride-seabream">
+                <div id="ride-rockfish">
+                <div id="ride-halibut" class="ride">
+                <div class="ride-bar">
+                    <p class="ride-ask">어디까지 가실 건가요?</p>
+                    <div class="ride-picks">
+                        <a href="#ride-halibut" class="rp rp-white pick-halibut">광어</a>
+                        <a href="#ride-rockfish" class="rp rp-white pick-rockfish">우럭</a>
+                        <a href="#ride-seabream" class="rp rp-white pick-seabream">참돔</a>
+                        <a href="#ride-seabass" class="rp rp-white pick-seabass">농어</a>
+                        <a href="#ride-tuna" class="rp rp-red pick-tuna">참치</a>
+                        <a href="#ride-salmon" class="rp rp-red pick-salmon">연어</a>
+                        <a href="#ride-mackerel" class="rp rp-blue pick-mackerel">고등어</a>
+                        <a href="#ride-yellowtail" class="rp rp-blue pick-yellowtail">방어</a>
+                    </div>
+                    <a href="#home-map" class="ride-stop">처음으로 ↺</a>
+                </div>
+                <p class="ride-board">
+                    <span class="rb-idle">가고 싶은 역을 고르면 열차가 <b>광어역</b>에서 출발해 먹는 순서대로 달려요.</span>
+                        <span class="rb-msg say-rockfish say-seabream say-seabass say-tuna say-salmon say-mackerel say-yellowtail" style="animation-delay: 0.5s; animation-duration: 1.5s;">이번 역은 <b>광어역</b>입니다. 가장 담백한 출발역이에요.</span>
+                        <span class="rb-msg say-seabream say-seabass say-tuna say-salmon say-mackerel say-yellowtail" style="animation-delay: 2s; animation-duration: 1.5s;">이번 역은 <b>우럭역</b>입니다. 꼬들꼬들한 식감을 느껴 보세요.</span>
+                        <span class="rb-msg say-seabass say-tuna say-salmon say-mackerel say-yellowtail" style="animation-delay: 3.5s; animation-duration: 1.5s;">이번 역은 <b>참돔역</b>입니다. 은은한 단맛이 올라와요.</span>
+                        <span class="rb-msg say-tuna say-salmon say-mackerel say-yellowtail" style="animation-delay: 5s; animation-duration: 1.5s;">이번 역은 <b>농어역</b>입니다. 붉은살선으로 갈아탑니다.</span>
+                        <span class="rb-msg say-salmon say-mackerel say-yellowtail" style="animation-delay: 6.5s; animation-duration: 1.5s;">이번 역은 <b>참치역</b>입니다. 진한 감칠맛 구간이 시작돼요.</span>
+                        <span class="rb-msg say-mackerel say-yellowtail" style="animation-delay: 8s; animation-duration: 1.5s;">이번 역은 <b>연어역</b>입니다. 등푸른선으로 갈아탑니다.</span>
+                        <span class="rb-msg say-yellowtail" style="animation-delay: 9.5s; animation-duration: 1.5s;">이번 역은 <b>고등어역</b>입니다. 고소함이 진해져요.</span>
+                        <span class="rb-msg rb-arr arr-halibut" style="animation-delay: 0.5s;"><b>광어역</b>에 도착했습니다. 아래 승차권을 확인하세요.</span>
+                        <span class="rb-msg rb-arr arr-rockfish" style="animation-delay: 2s;"><b>우럭역</b>에 도착했습니다. 아래 승차권을 확인하세요.</span>
+                        <span class="rb-msg rb-arr arr-seabream" style="animation-delay: 3.5s;"><b>참돔역</b>에 도착했습니다. 아래 승차권을 확인하세요.</span>
+                        <span class="rb-msg rb-arr arr-seabass" style="animation-delay: 5s;"><b>농어역</b>에 도착했습니다. 아래 승차권을 확인하세요.</span>
+                        <span class="rb-msg rb-arr arr-tuna" style="animation-delay: 6.5s;"><b>참치역</b>에 도착했습니다. 아래 승차권을 확인하세요.</span>
+                        <span class="rb-msg rb-arr arr-salmon" style="animation-delay: 8s;"><b>연어역</b>에 도착했습니다. 아래 승차권을 확인하세요.</span>
+                        <span class="rb-msg rb-arr arr-mackerel" style="animation-delay: 9.5s;"><b>고등어역</b>에 도착했습니다. 아래 승차권을 확인하세요.</span>
+                        <span class="rb-msg rb-arr arr-yellowtail" style="animation-delay: 11s;">종착역 <b>방어역</b>에 도착했습니다. 담백에서 고소까지, 여행 끝!</span>
+                </p>
                 <div class="map">
                     <div class="map-inner">
+                        <span class="ride-train">회</span>
+                        <div class="arrive-card ac-halibut ac-white" style="animation-delay: 0.9s;">
+                            <p class="ac-top"><span>흰-01</span>흰살선<em>승차권</em></p>
+                            <strong>광어역 도착</strong>
+                            <p class="ac-row"><b>맛</b>담백하고 깔끔함</p>
+                            <p class="ac-row"><b>식감</b>쫄깃 · 탄력</p>
+                            <p class="ac-row"><b>제철</b>11~2월</p>
+                            <a href="sashimi.html#fish-halibut">역 정보 자세히 →</a>
+                        </div>
+                        <div class="arrive-card ac-rockfish ac-white" style="animation-delay: 2.4s;">
+                            <p class="ac-top"><span>흰-02</span>흰살선<em>승차권</em></p>
+                            <strong>우럭역 도착</strong>
+                            <p class="ac-row"><b>맛</b>담백하면서 고소함</p>
+                            <p class="ac-row"><b>식감</b>꼬들꼬들 · 단단</p>
+                            <p class="ac-row"><b>제철</b>12~4월</p>
+                            <a href="sashimi.html#fish-rockfish">역 정보 자세히 →</a>
+                        </div>
+                        <div class="arrive-card ac-seabream ac-white" style="animation-delay: 3.9s;">
+                            <p class="ac-top"><span>흰-03</span>흰살선<em>승차권</em></p>
+                            <strong>참돔역 도착</strong>
+                            <p class="ac-row"><b>맛</b>은은한 단맛</p>
+                            <p class="ac-row"><b>식감</b>쫀득 · 탄력</p>
+                            <p class="ac-row"><b>제철</b>3~5월</p>
+                            <a href="sashimi.html#fish-seabream">역 정보 자세히 →</a>
+                        </div>
+                        <div class="arrive-card ac-seabass ac-white" style="animation-delay: 5.4s;">
+                            <p class="ac-top"><span>흰-04</span>흰살선<em>승차권</em></p>
+                            <strong>농어역 도착</strong>
+                            <p class="ac-row"><b>맛</b>깔끔하고 산뜻함</p>
+                            <p class="ac-row"><b>식감</b>단단 · 아삭</p>
+                            <p class="ac-row"><b>제철</b>6~8월</p>
+                            <a href="sashimi.html#fish-seabass">역 정보 자세히 →</a>
+                        </div>
+                        <div class="arrive-card ac-tuna ac-red" style="animation-delay: 6.9s;">
+                            <p class="ac-top"><span>붉-05</span>붉은살선<em>승차권</em></p>
+                            <strong>참치역 도착</strong>
+                            <p class="ac-row"><b>맛</b>진한 감칠맛</p>
+                            <p class="ac-row"><b>식감</b>부위마다 다름</p>
+                            <p class="ac-row"><b>제철</b>사계절</p>
+                            <a href="sashimi.html#fish-tuna">역 정보 자세히 →</a>
+                        </div>
+                        <div class="arrive-card ac-salmon ac-red" style="animation-delay: 8.4s;">
+                            <p class="ac-top"><span>붉-06</span>붉은살선<em>승차권</em></p>
+                            <strong>연어역 도착</strong>
+                            <p class="ac-row"><b>맛</b>기름지고 고소함</p>
+                            <p class="ac-row"><b>식감</b>부드럽게 녹음</p>
+                            <p class="ac-row"><b>제철</b>9~11월</p>
+                            <a href="sashimi.html#fish-salmon">역 정보 자세히 →</a>
+                        </div>
+                        <div class="arrive-card ac-mackerel ac-blue" style="animation-delay: 9.9s;">
+                            <p class="ac-top"><span>푸-07</span>등푸른선<em>승차권</em></p>
+                            <strong>고등어역 도착</strong>
+                            <p class="ac-row"><b>맛</b>진하고 풍부한 고소함</p>
+                            <p class="ac-row"><b>식감</b>부드럽고 촉촉</p>
+                            <p class="ac-row"><b>제철</b>10~11월</p>
+                            <a href="sashimi.html#fish-mackerel">역 정보 자세히 →</a>
+                        </div>
+                        <div class="arrive-card ac-yellowtail ac-blue" style="animation-delay: 11.4s;">
+                            <p class="ac-top"><span>푸-08</span>등푸른선<em>승차권</em></p>
+                            <strong>방어역 도착</strong>
+                            <p class="ac-row"><b>맛</b>고소하고 진함</p>
+                            <p class="ac-row"><b>식감</b>두툼 · 부드러움</p>
+                            <p class="ac-row"><b>제철</b>12~2월</p>
+                            <a href="sashimi.html#fish-yellowtail">역 정보 자세히 →</a>
+                        </div>
                         <span class="line-tag tag-white" style="top: 18%;">흰살선</span>
                         <span class="line-tag tag-red" style="top: 50%;">붉은살선</span>
                         <span class="line-tag tag-blue" style="top: 82%;">등푸른선</span>
 
-                        <span class="line l-white" style="left: 12%; top: 18%; width: 52%; animation-delay: 2.8s;"></span>
-                        <span class="line l-red" style="left: 12%; top: 50%; width: 82%; animation-delay: 3.2s;"></span>
-                        <span class="line l-blue" style="left: 53%; top: 82%; width: 41%; animation-delay: 3.6s;"></span>
-                        <span class="line-v l-white" style="left: 64%; top: 18%; height: 32%; animation-delay: 3.3s;"></span>
-                        <span class="line-v l-blue" style="left: 53%; top: 50%; height: 32%; animation-delay: 3.7s;"></span>
+                        <span class="line l-white" style="left: 12%; top: 18%; width: 44%; animation-delay: 2.8s;"></span>
+                        <span class="line l-red" style="left: 12%; top: 50%; width: 62%; animation-delay: 3.2s;"></span>
+                        <span class="line l-blue" style="left: 12%; top: 82%; width: 78%; animation-delay: 3.6s;"></span>
+                        <span class="line-v l-white" style="left: 56%; top: 18%; height: 32%; animation-delay: 3.3s;"></span>
+                        <span class="line-v l-blue" style="left: 74%; top: 50%; height: 32%; animation-delay: 3.7s;"></span>
 
-                        <a href="sashimi.html#fish-halibut" class="st st-white" style="left: 16%; top: 18%; animation-delay: 3.20s;">
+                        <a href="sashimi.html#fish-halibut" class="st st-white" style="left: 14%; top: 18%; animation-delay: 3.2s;">
+                            <i class="st-lit lit-halibut lit-rockfish lit-seabream lit-seabass lit-tuna lit-salmon lit-mackerel lit-yellowtail" style="animation-delay: 0.5s;"></i>
                             <b>광어</b><em>출발 · 가장 담백</em>
                             <span class="st-card c-white">
                                 <span class="st-code">흰-01</span>
                                 <strong>광어역</strong>
-                                맛 · 담백하고 깔끔함<br>식감 · 쫄깃 · 탄력<br>제철 · 11–2월
+                                맛 · 담백하고 깔끔함<br>식감 · 쫄깃 · 탄력<br>제철 · 11~2월
                                 <u>역 정보 보기 →</u>
                             </span>
                         </a>
-                        <a href="sashimi.html#fish-rockfish" class="st st-white" style="left: 32%; top: 18%; animation-delay: 3.38s;">
+                        <a href="sashimi.html#fish-rockfish" class="st st-white" style="left: 28%; top: 18%; animation-delay: 3.4s;">
+                            <i class="st-lit lit-rockfish lit-seabream lit-seabass lit-tuna lit-salmon lit-mackerel lit-yellowtail" style="animation-delay: 2s;"></i>
                             <b>우럭</b><em>담백하면서 고소함</em>
                             <span class="st-card c-white">
                                 <span class="st-code">흰-02</span>
                                 <strong>우럭역</strong>
-                                맛 · 담백하면서 고소함<br>식감 · 꼬들꼬들 · 단단<br>제철 · 겨울–봄
+                                맛 · 담백하면서 고소함<br>식감 · 꼬들꼬들 · 단단<br>제철 · 12~4월
                                 <u>역 정보 보기 →</u>
                             </span>
                         </a>
-                        <a href="sashimi.html#fish-seabream" class="st st-white" style="left: 48%; top: 18%; animation-delay: 3.56s;">
+                        <a href="sashimi.html#fish-seabream" class="st st-white" style="left: 42%; top: 18%; animation-delay: 3.6s;">
+                            <i class="st-lit lit-seabream lit-seabass lit-tuna lit-salmon lit-mackerel lit-yellowtail" style="animation-delay: 3.5s;"></i>
                             <b>참돔</b><em>은은한 단맛</em>
                             <span class="st-card c-white">
                                 <span class="st-code">흰-03</span>
                                 <strong>참돔역</strong>
-                                맛 · 은은한 단맛<br>식감 · 쫀득 · 탄력<br>제철 · 3–5월
+                                맛 · 은은한 단맛<br>식감 · 쫀득 · 탄력<br>제철 · 3~5월
                                 <u>역 정보 보기 →</u>
                             </span>
                         </a>
-                        <a href="sashimi.html#fish-seabass" class="st transfer" style="left: 64%; top: 18%; animation-delay: 3.74s;">
+                        <a href="sashimi.html#fish-seabass" class="st transfer" style="left: 56%; top: 18%; animation-delay: 3.8s;">
+                            <i class="st-lit lit-seabass lit-tuna lit-salmon lit-mackerel lit-yellowtail" style="animation-delay: 5s;"></i>
                             <b>농어</b><em>환승 · 깔끔하고 산뜻함</em>
                             <span class="st-card c-white">
                                 <span class="st-code">흰-04</span>
                                 <strong>농어역</strong>
-                                맛 · 깔끔하고 산뜻함<br>식감 · 단단 · 아삭<br>제철 · 6–8월
+                                맛 · 깔끔하고 산뜻함<br>식감 · 단단 · 아삭<br>제철 · 6~8월
                                 <u>역 정보 보기 →</u>
                             </span>
                         </a>
-                        <a href="sashimi.html#fish-tuna" class="st transfer t-left" style="left: 53%; top: 50%; animation-delay: 3.92s;">
+                        <a href="sashimi.html#fish-tuna" class="st transfer t-down" style="left: 56%; top: 50%; animation-delay: 4s;">
+                            <i class="st-lit lit-tuna lit-salmon lit-mackerel lit-yellowtail" style="animation-delay: 6.5s;"></i>
                             <b>참치</b><em>환승 · 진한 감칠맛</em>
                             <span class="st-card c-red">
                                 <span class="st-code">붉-05</span>
@@ -106,30 +246,33 @@
                                 <u>역 정보 보기 →</u>
                             </span>
                         </a>
-                        <a href="sashimi.html#fish-salmon" class="st st-red card-left" style="left: 77%; top: 50%; animation-delay: 4.10s;">
-                            <b>연어</b><em>기름지고 고소함</em>
+                        <a href="sashimi.html#fish-salmon" class="st transfer card-left" style="left: 74%; top: 50%; animation-delay: 4.2s;">
+                            <i class="st-lit lit-salmon lit-mackerel lit-yellowtail" style="animation-delay: 8s;"></i>
+                            <b>연어</b><em>환승 · 기름지고 고소함</em>
                             <span class="st-card c-red">
                                 <span class="st-code">붉-06</span>
                                 <strong>연어역</strong>
-                                맛 · 기름지고 고소함<br>식감 · 부드럽게 녹음<br>제철 · 9–11월
+                                맛 · 기름지고 고소함<br>식감 · 부드럽게 녹음<br>제철 · 9~11월
                                 <u>역 정보 보기 →</u>
                             </span>
                         </a>
-                        <a href="sashimi.html#fish-mackerel" class="st st-blue card-left" style="left: 70%; top: 82%; animation-delay: 4.28s;">
-                            <b>고등어</b><em>진하고 풍부한 고소함</em>
+                        <a href="sashimi.html#fish-mackerel" class="st transfer t-left card-left" style="left: 74%; top: 82%; animation-delay: 4.4s;">
+                            <i class="st-lit lit-mackerel lit-yellowtail" style="animation-delay: 9.5s;"></i>
+                            <b>고등어</b><em>환승 · 진하고 풍부한 고소함</em>
                             <span class="st-card c-blue">
                                 <span class="st-code">푸-07</span>
                                 <strong>고등어역</strong>
-                                맛 · 진하고 풍부한 고소함<br>식감 · 부드럽고 촉촉<br>제철 · 10–11월
+                                맛 · 진하고 풍부한 고소함<br>식감 · 부드럽고 촉촉<br>제철 · 10~11월
                                 <u>역 정보 보기 →</u>
                             </span>
                         </a>
-                        <a href="sashimi.html#fish-yellowtail" class="st st-blue card-left" style="left: 89%; top: 82%; animation-delay: 4.46s;">
+                        <a href="sashimi.html#fish-yellowtail" class="st st-blue card-left" style="left: 90%; top: 82%; animation-delay: 4.6s;">
+                            <i class="st-lit lit-yellowtail" style="animation-delay: 11s;"></i>
                             <b>방어</b><em>종점 · 가장 고소</em>
                             <span class="st-card c-blue">
                                 <span class="st-code">푸-08</span>
                                 <strong>방어역</strong>
-                                맛 · 고소하고 진함<br>식감 · 두툼 · 부드러움<br>제철 · 12–2월
+                                맛 · 고소하고 진함<br>식감 · 두툼 · 부드러움<br>제철 · 12~2월
                                 <u>역 정보 보기 →</u>
                             </span>
                         </a>
@@ -137,6 +280,14 @@
                         <span class="dir dir-left">← 담백 방면</span>
                         <span class="dir dir-right">고소 방면 →</span>
                     </div>
+                </div>
+                </div>
+                </div>
+                </div>
+                </div>
+                </div>
+                </div>
+                </div>
                 </div>
                 <!-- 모바일용 세로 노선도 -->
                 <div class="vmap">
@@ -153,140 +304,110 @@
                         <span class="line-badge">붉은살선</span>
                         <ul>
                             <li class="v-tr"><a href="sashimi.html#fish-tuna"><i></i><b>참치</b><em>붉-05 · 진한 감칠맛</em></a></li>
-                            <li><a href="sashimi.html#fish-salmon"><i></i><b>연어</b><em>붉-06 · 기름지고 고소함</em></a></li>
+                            <li class="v-tr"><a href="sashimi.html#fish-salmon"><i></i><b>연어</b><em>붉-06 · 기름지고 고소함</em></a></li>
                         </ul>
                     </div>
                     <div class="vline v-blue">
                         <span class="line-badge">등푸른선</span>
                         <ul>
-                            <li><a href="sashimi.html#fish-mackerel"><i></i><b>고등어</b><em>푸-07 · 진하고 풍부한 고소함</em></a></li>
+                            <li class="v-tr"><a href="sashimi.html#fish-mackerel"><i></i><b>고등어</b><em>푸-07 · 진하고 풍부한 고소함</em></a></li>
                             <li><a href="sashimi.html#fish-yellowtail"><i></i><b>방어</b><em>푸-08 · 고소하고 진함</em></a></li>
                         </ul>
                     </div>
                 </div>
-                <p class="map-help">○ 일반역 &nbsp; ◎ 환승역 &nbsp;·&nbsp; 역에 마우스를 올리면 안내판이 뜨고, 누르면 역 정보로 이동해요.</p>
+                <p class="map-help">○ 일반역 &nbsp; ◎ 환승역 &nbsp;·&nbsp; 역에 마우스를 올리면 안내판이 뜨고, 누르면 역 정보로 이동해요. 가고 싶은 역을 골라 직접 달려 보세요.</p>
             </div>
 
-            <!-- 노선 안내 -->
-            <ul class="line-info">
-                <li class="li-white"><b>흰살선</b><p>바닥 가까이 사는 생선. 지방이 적어 담백하고 쫄깃해요. 입문자는 여기서 출발.</p><span>광어 · 우럭 · 참돔 · 농어</span></li>
-                <li class="li-red"><b>붉은살선</b><p>먼 바다를 헤엄치는 생선. 근육이 붉고 감칠맛이 진해요.</p><span>참치 · 연어</span></li>
-                <li class="li-blue"><b>등푸른선</b><p>기름이 많아 가장 고소한 생선. 쉽게 상해서 신선도가 중요해요.</p><span>고등어 · 방어</span></li>
-            </ul>
-
-            <!-- 출발역 고르기 (:target) -->
-            <div class="pick">
-                <div class="pick-head">
-                    <h3>오늘은 어디로 갈까요?</h3>
-                    <p>오늘 당기는 맛을 고르면 승차권이 발권돼요.</p>
+            <!-- 나만의 승차권 발매기: 체크박스(:checked)로 역을 고르면 승차권에 먹는 순서대로 정차역이 찍힘 -->
+            <div class="vend">
+                <div class="sec-title">
+                    <h3><i class="sec-dot"></i>나만의 승차권 발매기</h3>
+                    <p>오늘 먹을 회를 정차역으로 골라 보세요. 담백한 역부터 차례로 정차하는 승차권이 나와요.</p>
                 </div>
-                <ul class="pick-menu">
-                    <li><a href="#ticket-clean" class="pick-white"><span>A</span>담백한 맛</a></li>
-                    <li><a href="#ticket-rich" class="pick-red"><span>B</span>고소한 맛</a></li>
-                    <li><a href="#ticket-chewy" class="pick-white"><span>C</span>쫄깃한 식감</a></li>
-                    <li><a href="#ticket-soft" class="pick-blue"><span>D</span>부드러운 식감</a></li>
-                </ul>
-                <div id="ticket-clean" class="ticket t-white">
-                    <span class="notch n-top"></span>
-                    <span class="notch n-bottom"></span>
-                    <div class="ticket-main">
-                        <p class="ticket-label">승 차 권 · 담백한 맛</p>
-                        <div class="ticket-route">
-                            <div><span>출발</span><strong>광어</strong></div>
-                            <i>→</i>
-                            <div><span>도착</span><strong>농어</strong></div>
+                <form class="vend-form">
+                    <input type="checkbox" id="vend-halibut" class="vend-check">
+                    <input type="checkbox" id="vend-rockfish" class="vend-check">
+                    <input type="checkbox" id="vend-seabream" class="vend-check">
+                    <input type="checkbox" id="vend-seabass" class="vend-check">
+                    <input type="checkbox" id="vend-tuna" class="vend-check">
+                    <input type="checkbox" id="vend-salmon" class="vend-check">
+                    <input type="checkbox" id="vend-mackerel" class="vend-check">
+                    <input type="checkbox" id="vend-yellowtail" class="vend-check">
+                    <!-- 발매기 -->
+                    <div class="vend-machine">
+                        <p class="vend-screen">정차역을 선택하세요 <span>여러 역 선택 가능</span></p>
+                        <div class="vend-keys">
+                            <label for="vend-halibut" class="vk vk-white vk-halibut"><span>흰-01</span>광어</label>
+                            <label for="vend-rockfish" class="vk vk-white vk-rockfish"><span>흰-02</span>우럭</label>
+                            <label for="vend-seabream" class="vk vk-white vk-seabream"><span>흰-03</span>참돔</label>
+                            <label for="vend-seabass" class="vk vk-white vk-seabass"><span>흰-04</span>농어</label>
+                            <label for="vend-tuna" class="vk vk-red vk-tuna"><span>붉-05</span>참치</label>
+                            <label for="vend-salmon" class="vk vk-red vk-salmon"><span>붉-06</span>연어</label>
+                            <label for="vend-mackerel" class="vk vk-blue vk-mackerel"><span>푸-07</span>고등어</label>
+                            <label for="vend-yellowtail" class="vk vk-blue vk-yellowtail"><span>푸-08</span>방어</label>
                         </div>
-                        <p class="ticket-note">기름이 적은 흰살선만 타고 가는 코스. 회가 처음이라면 이 노선부터.</p>
+                        <button type="reset" class="vend-reset">취소 ↺</button>
                     </div>
-                    <div class="ticket-stub">
-                        <p><span>노선</span>흰살선</p>
-                        <p><span>경유</span>우럭 · 참돔</p>
-                        <p><span>날짜</span>2026.12</p>
-                        <a href="sashimi.html#fish-halibut">출발역 정보 →</a>
-                    </div>
-                </div>
-                <div id="ticket-rich" class="ticket t-red">
-                    <span class="notch n-top"></span>
-                    <span class="notch n-bottom"></span>
-                    <div class="ticket-main">
-                        <p class="ticket-label">승 차 권 · 고소한 맛</p>
-                        <div class="ticket-route">
-                            <div><span>출발</span><strong>연어</strong></div>
-                            <i>→</i>
-                            <div><span>도착</span><strong>방어</strong></div>
+                    <!-- 발권된 승차권 -->
+                    <div class="ticket">
+                        <p class="tk-head"><b>승차권</b><span>회 노선도 · 2026.12</span></p>
+                        <div class="tk-route">
+                            <span class="tk-line"></span>
+                            <ol>
+                                <li class="tk-halibut"><i class="tk-dot dot-halibut"></i><b>광어역</b><span>1번 출구 · 간장 + 와사비</span></li>
+                                <li class="tk-rockfish"><i class="tk-dot dot-rockfish"></i><b>우럭역</b><span>3번 출구 · 쌈</span></li>
+                                <li class="tk-seabream"><i class="tk-dot dot-seabream"></i><b>참돔역</b><span>1번 출구 · 간장 + 와사비</span></li>
+                                <li class="tk-seabass"><i class="tk-dot dot-seabass"></i><b>농어역</b><span>1번 출구 · 간장 + 와사비</span></li>
+                                <li class="tk-tuna"><i class="tk-dot dot-tuna"></i><b>참치역</b><span>4번 출구 · 김 + 밥</span></li>
+                                <li class="tk-salmon"><i class="tk-dot dot-salmon"></i><b>연어역</b><span>1번 출구 · 간장 + 와사비</span></li>
+                                <li class="tk-mackerel"><i class="tk-dot dot-mackerel"></i><b>고등어역</b><span>2번 출구 · 초장</span></li>
+                                <li class="tk-yellowtail"><i class="tk-dot dot-yellowtail"></i><b>방어역</b><span>4번 출구 · 김 + 밥</span></li>
+                            </ol>
+                            <p class="tk-empty">정차역을 고르면<br>이곳에 승차권이 발권돼요</p>
                         </div>
-                        <p class="ticket-note">기름진 생선만 골라 가는 코스. 겨울엔 종점 방어역이 최고예요.</p>
+                        <p class="tk-foot">이 열차는 담백한 역부터 차례로 정차합니다</p>
                     </div>
-                    <div class="ticket-stub">
-                        <p><span>노선</span>붉은살선 → 등푸른선</p>
-                        <p><span>경유</span>고등어</p>
-                        <p><span>날짜</span>2026.12</p>
-                        <a href="sashimi.html#fish-salmon">출발역 정보 →</a>
-                    </div>
-                </div>
-                <div id="ticket-chewy" class="ticket t-white">
-                    <span class="notch n-top"></span>
-                    <span class="notch n-bottom"></span>
-                    <div class="ticket-main">
-                        <p class="ticket-label">승 차 권 · 쫄깃한 식감</p>
-                        <div class="ticket-route">
-                            <div><span>출발</span><strong>우럭</strong></div>
-                            <i>→</i>
-                            <div><span>도착</span><strong>참돔</strong></div>
-                        </div>
-                        <p class="ticket-note">단단한 흰살 생선 두 역. 얇게 썰수록 씹는 맛이 살아나요.</p>
-                    </div>
-                    <div class="ticket-stub">
-                        <p><span>노선</span>흰살선</p>
-                        <p><span>경유</span>-</p>
-                        <p><span>날짜</span>2026.12</p>
-                        <a href="sashimi.html#fish-rockfish">출발역 정보 →</a>
-                    </div>
-                </div>
-                <div id="ticket-soft" class="ticket t-blue">
-                    <span class="notch n-top"></span>
-                    <span class="notch n-bottom"></span>
-                    <div class="ticket-main">
-                        <p class="ticket-label">승 차 권 · 부드러운 식감</p>
-                        <div class="ticket-route">
-                            <div><span>출발</span><strong>참치</strong></div>
-                            <i>→</i>
-                            <div><span>도착</span><strong>고등어</strong></div>
-                        </div>
-                        <p class="ticket-note">입에서 풀리는 부드러운 생선들. 참치는 뱃살일수록 부드러워요.</p>
-                    </div>
-                    <div class="ticket-stub">
-                        <p><span>노선</span>붉은살선 → 등푸른선</p>
-                        <p><span>경유</span>연어</p>
-                        <p><span>날짜</span>2026.12</p>
-                        <a href="sashimi.html#fish-tuna">출발역 정보 →</a>
-                    </div>
-                </div>
+                </form>
             </div>
 
-            <!-- 운행 소식 -->
-            <a href="season.html" class="notice">
-                <span class="notice-tag">운행 안내</span>
-                <p><b>12월 현재 운행 중</b> 방어 · 광어 — 겨울 제철 열차가 운행을 시작했어요.</p>
-                <span class="notice-go">운행표 보기 →</span>
-            </a>
+
+            <!-- 다음 역 안내: 열차 옆면처럼 초록 띠 -->
+            <div class="next-stop">
+                <p class="ns-now">이번 역은 <b>노선도</b>입니다.</p>
+                <a class="ns-go" href="sashimi.html">
+                    <span class="ns-label">다음 역</span>
+                    <strong>역 정보</strong>
+                    <em>여덟 개 역의 맛과 식감, 고르는 법</em>
+                    <i>→</i>
+                </a>
+                <p class="ns-door"><span>내리실 문은 <b>오른쪽</b>입니다.</span><a href="#wrap">↑ 처음으로</a></p>
+            </div>
 
         </main>
         <!-- main end -->
 
         <!-- footer start -->
         <footer>
-            <div class="foot-lines">
-                <span class="l-white">흰살선</span>
-                <span class="l-red">붉은살선</span>
-                <span class="l-blue">등푸른선</span>
-                <span class="l-loop">제철 순환선</span>
+            <div class="foot-in">
+                <div class="foot-brand">
+                    <p class="foot-logo"><span class="logo-mark">회</span>회 노선도</p>
+                    <p class="end-ko">이 열차의 종착역은 <b>회 노선도</b>입니다.</p>
+                        </div>
+                <ul class="foot-map">
+                    <li class="fm-white">
+                        <a href="index.html"><b>노선도</b></a>
+                        <p>탑승 체험 · 승차권 발매기</p>
+                    </li>
+                    <li class="fm-red">
+                        <a href="sashimi.html"><b>역 정보</b></a>
+                        <p>역 표지판 · 출구 · 신선도 점검 · 용어</p>
+                    </li>
+                    <li class="fm-blue">
+                        <a href="season.html"><b>운행표</b></a>
+                        <p>제철 순환선 · 시간표 · 산지 · 유실물</p>
+                    </li>
+                </ul>
             </div>
-            <div class="end-sign">
-                <p class="end-ko">이 열차의 종착역은 <b>회 노선도</b>입니다.</p>
-                <p class="end-en">This train terminates at Sashimi Line Map.</p>
-            </div>
-           
         </footer>
         <!-- footer end -->
     </div>
